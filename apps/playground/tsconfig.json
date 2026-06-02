@@ -1,0 +1,9 @@
+{
+  "extends": "@react-material/tsconfig/react-library.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "noEmit": true
+  },
+  "include": ["src"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

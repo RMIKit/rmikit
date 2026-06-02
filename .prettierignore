@@ -1,0 +1,7 @@
+node_modules
+dist
+.turbo
+coverage
+build
+*.min.js
+pnpm-lock.yaml

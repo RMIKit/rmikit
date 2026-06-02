@@ -1,0 +1,311 @@
+import { useRef, type ChangeEvent } from 'react'
+import { createPortal } from 'react-dom'
+import { useTheme, type DesignTokens } from '../contexts/ThemeContext'
+
+interface ThemeCustomizerProps {
+  isOpen: boolean
+  setIsOpen: (open: boolean) => void
+}
+
+export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
+  const {
+    tokens,
+    isDarkMode,
+    setDarkMode,
+    updateSeedColor,
+    updateBorderRadiusBase,
+    updateSpacingHorizontal,
+    updateSpacingVertical,
+    updateElevationBase,
+    resetTokens,
+    downloadConfig,
+    downloadCSS,
+    loadConfig
+  } = useTheme()
+
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      try {
+        const config = JSON.parse(event.target?.result as string)
+        loadConfig(config)
+      } catch {
+        alert('Invalid configuration file')
+      }
+    }
+    reader.readAsText(file)
+  }
+
+  const seedColorEntries: Array<{
+    key: keyof DesignTokens['seedColors']
+    label: string
+    description: string
+  }> = [
+    { key: 'primary', label: 'Primary', description: 'Main brand color' },
+    { key: 'secondary', label: 'Secondary', description: 'Optional accent color' },
+    { key: 'tertiary', label: 'Tertiary', description: 'Optional complementary color' }
+  ]
+
+  const sidebarContent = (
+    <div
+        className="fixed top-0 h-full w-96 transition-all duration-300 overflow-y-auto border-l-4 border-t-2 border-b-2"
+        style={{
+          backgroundColor: 'oklch(var(--md-sys-color-surface-variant))',
+          color: 'var(--md-sys-color-on-surface)',
+          borderLeftColor: 'oklch(var(--md-sys-color-primary))',
+          borderTopColor: 'oklch(var(--md-sys-color-primary))',
+          borderBottomColor: 'oklch(var(--md-sys-color-primary))',
+          zIndex: 2147483647,
+          right: isOpen ? '0' : '-384px',
+          boxShadow: '-8px 0 24px rgba(0, 0, 0, 0.15)'
+        }}
+      >
+        <div className="p-6">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-bold">Design Tokens</h2>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+              style={{ backgroundColor: 'var(--md-sys-color-secondary-container)' }}
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* Dark Mode Toggle */}
+          <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'var(--md-sys-color-surface-container-low)' }}>
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-semibold">Theme Mode</h3>
+                <p className="text-xs opacity-60">Preview in light or dark mode</p>
+              </div>
+              <button
+                onClick={() => setDarkMode(!isDarkMode)}
+                className="px-4 py-2 rounded-full font-medium cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--md-sys-color-primary)',
+                  color: 'var(--md-sys-color-on-primary)'
+                }}
+              >
+                {isDarkMode ? '🌙 Dark' : '☀️ Light'}
+              </button>
+            </div>
+          </div>
+
+          {/* Seed Colors Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">🎨 Seed Colors</h3>
+            <p className="text-sm opacity-70 mb-4">
+              Material Design 3 auto-generates a complete color palette from your seed colors
+            </p>
+
+            <div className="space-y-4">
+              {seedColorEntries.map(({ key, label, description }) => (
+                <div key={key} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <label className="block text-sm font-medium">{label}</label>
+                      <p className="text-xs opacity-60">{description}</p>
+                    </div>
+                    {key !== 'primary' && tokens.seedColors[key] && (
+                      <button
+                        onClick={() => updateSeedColor(key, undefined)}
+                        className="text-xs px-2 py-1 rounded cursor-pointer"
+                        style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="color"
+                    value={tokens.seedColors[key] || '#6750A4'}
+                    onChange={(e) => updateSeedColor(key, e.target.value)}
+                    disabled={key !== 'primary' && !tokens.seedColors[key]}
+                    className="w-full h-12 rounded-lg cursor-pointer border-2"
+                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                  />
+                  {key !== 'primary' && !tokens.seedColors[key] && (
+                    <button
+                      onClick={() => updateSeedColor(key, '#6750A4')}
+                      className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--md-sys-color-secondary-container)',
+                        color: 'var(--md-sys-color-on-secondary-container)'
+                      }}
+                    >
+                      + Add {label}
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Border Radius Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">📐 Border Radius</h3>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium">Base (px)</label>
+                <span className="text-xs opacity-60">Small={tokens.borderRadius.base * 2}px, Medium={tokens.borderRadius.base * 3}px, Large={tokens.borderRadius.base * 4}px</span>
+              </div>
+              <input
+                type="range"
+                value={tokens.borderRadius.base}
+                onChange={(e) => updateBorderRadiusBase(parseInt(e.target.value))}
+                min="0"
+                max="16"
+                className="w-full cursor-pointer"
+              />
+              <div className="flex justify-between text-xs opacity-60">
+                <span>0px</span>
+                <span className="font-medium">{tokens.borderRadius.base}px</span>
+                <span>16px</span>
+              </div>
+            </div>
+          </section>
+
+          {/* Spacing Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">📏 Spacing</h3>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Horizontal Padding (px)</label>
+                  <span className="text-xs opacity-60">Left/Right spacing</span>
+                </div>
+                <input
+                  type="range"
+                  value={tokens.spacing.horizontal}
+                  onChange={(e) => updateSpacingHorizontal(parseInt(e.target.value))}
+                  min="4"
+                  max="32"
+                  className="w-full cursor-pointer"
+                />
+                <div className="flex justify-between text-xs opacity-60">
+                  <span>4px</span>
+                  <span className="font-medium">{tokens.spacing.horizontal}px</span>
+                  <span>32px</span>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Vertical Padding (px)</label>
+                  <span className="text-xs opacity-60">Top/Bottom spacing</span>
+                </div>
+                <input
+                  type="range"
+                  value={tokens.spacing.vertical}
+                  onChange={(e) => updateSpacingVertical(parseInt(e.target.value))}
+                  min="2"
+                  max="20"
+                  className="w-full cursor-pointer"
+                />
+                <div className="flex justify-between text-xs opacity-60">
+                  <span>2px</span>
+                  <span className="font-medium">{tokens.spacing.vertical}px</span>
+                  <span>20px</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Elevation Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">🌓 Elevation (Shadows)</h3>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-sm font-medium">Base Level</label>
+                <span className="text-xs opacity-60">Auto-generates Level 1-5</span>
+              </div>
+              <input
+                type="range"
+                value={tokens.elevation.base}
+                onChange={(e) => updateElevationBase(parseInt(e.target.value))}
+                min="0"
+                max="8"
+                className="w-full cursor-pointer"
+              />
+              <div className="flex justify-between text-xs opacity-60">
+                <span>0</span>
+                <span className="font-medium">{tokens.elevation.base}</span>
+                <span>8</span>
+              </div>
+              <p className="text-xs opacity-60">Controls shadow blur and spread intensity. More visible in light mode.</p>
+            </div>
+          </section>
+
+          {/* Export Section */}
+          <section className="mb-6">
+            <h3 className="text-lg font-semibold mb-4">💾 Export</h3>
+            <div className="space-y-2">
+              <button
+                onClick={downloadCSS}
+                className="w-full py-3 px-4 rounded-full font-medium transition-all cursor-pointer border-2"
+                style={{
+                  backgroundColor: 'oklch(var(--md-sys-color-primary))',
+                  color: 'oklch(var(--md-sys-color-on-primary))',
+                  borderColor: 'oklch(var(--md-sys-color-primary))'
+                }}
+              >
+                📥 Download CSS
+              </button>
+              <button
+                onClick={downloadConfig}
+                className="w-full py-3 px-4 rounded-full font-medium transition-all cursor-pointer border-2"
+                style={{
+                  backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                  color: 'oklch(var(--md-sys-color-on-secondary-container))',
+                  borderColor: 'oklch(var(--md-sys-color-outline))'
+                }}
+              >
+                📥 Download JSON
+              </button>
+            </div>
+          </section>
+
+          {/* Import/Reset Section */}
+          <div className="space-y-3 pt-6 border-t" style={{ borderColor: 'var(--md-sys-color-outline)' }}>
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="w-full py-3 px-4 rounded-full font-medium transition-all cursor-pointer border-2"
+              style={{
+                backgroundColor: 'oklch(var(--md-sys-color-tertiary-container))',
+                color: 'oklch(var(--md-sys-color-on-tertiary-container))',
+                borderColor: 'oklch(var(--md-sys-color-outline))'
+              }}
+            >
+              📤 Load Config
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              onChange={handleFileUpload}
+              className="hidden"
+            />
+
+            <button
+              onClick={resetTokens}
+              className="w-full py-3 px-4 rounded-full font-medium border-2 hover:shadow-md transition-all cursor-pointer"
+              style={{
+                borderColor: 'var(--md-sys-color-outline)',
+                color: 'var(--md-sys-color-on-surface)'
+              }}
+            >
+              🔄 Reset to Default
+            </button>
+          </div>
+        </div>
+      </div>
+  )
+
+  return createPortal(sidebarContent, document.body)
+}

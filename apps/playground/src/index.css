@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@source "./**/*.{ts,tsx,js,jsx}";
+@source "../../../packages/core/src/**/*.{ts,tsx,js,jsx}";
+
+@theme {
+  --color-primary: oklch(0.515 0.177 286.75);
+  --color-on-primary: oklch(1 0 0);
+  --color-secondary-container: oklch(0.895 0.032 286.88);
+  --color-on-secondary-container: oklch(0.186 0.044 281.28);
+  --color-outline: oklch(0.538 0.020 286.38);
+  --color-surface-container-low: oklch(0.971 0.005 286.38);
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    --color-primary: oklch(0.816 0.132 289.54);
+    --color-on-primary: oklch(0.311 0.140 286.15);
+    --color-secondary-container: oklch(0.413 0.057 280.76);
+    --color-on-secondary-container: oklch(0.895 0.032 286.88);
+    --color-outline: oklch(0.620 0.020 286.38);
+    --color-surface-container-low: oklch(0.186 0.010 286.38);
+  }
+}
+
+:root {
+  --md-sys-color-primary: 0.515 0.177 286.75;
+  --md-sys-color-on-primary: 1 0 0;
+  --md-sys-color-secondary-container: 0.895 0.032 286.88;
+  --md-sys-color-on-secondary-container: 0.186 0.044 281.28;
+  --md-sys-color-outline: 0.538 0.020 286.38;
+  --md-sys-color-surface: 0.981 0.005 286.38;
+  --md-sys-color-on-surface: 0.186 0.010 286.38;
+  --md-sys-color-surface-container-low: 0.971 0.005 286.38;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-sys-color-primary: 0.816 0.132 289.54;
+    --md-sys-color-on-primary: 0.311 0.140 286.15;
+    --md-sys-color-secondary-container: 0.413 0.057 280.76;
+    --md-sys-color-on-secondary-container: 0.895 0.032 286.88;
+    --md-sys-color-outline: 0.620 0.020 286.38;
+    --md-sys-color-surface: 0.131 0.010 286.38;
+    --md-sys-color-on-surface: 0.895 0.010 286.38;
+    --md-sys-color-surface-container-low: 0.186 0.010 286.38;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: oklch(var(--md-sys-color-surface));
+  color: oklch(var(--md-sys-color-on-surface));
+}
