@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import '@testing-library/jest-dom'
 import { Button } from './Button'
 
 describe('Button', () => {
@@ -30,14 +31,13 @@ describe('Button', () => {
 
   it('renders with different sizes', () => {
     const { rerender } = render(<Button size="small">Small</Button>)
-    const button = screen.getByRole('button')
-    expect(button.style.fontSize).toBe('calc(var(--md-sys-typescale-base-font-size) * 0.875)')
+    expect(screen.getByRole('button')).toHaveClass('text-sm')
 
     rerender(<Button size="medium">Medium</Button>)
-    expect(screen.getByRole('button').style.fontSize).toBe('var(--md-sys-typescale-base-font-size)')
+    expect(screen.getByRole('button')).toHaveClass('text-base')
 
     rerender(<Button size="large">Large</Button>)
-    expect(screen.getByRole('button').style.fontSize).toBe('calc(var(--md-sys-typescale-base-font-size) * 1.125)')
+    expect(screen.getByRole('button')).toHaveClass('text-lg')
   })
 
   it('disables the button when disabled prop is true', () => {

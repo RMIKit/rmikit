@@ -21,6 +21,17 @@ export default {
         surface: 'oklch(var(--md-sys-color-surface) / <alpha-value>)',
         'on-surface': 'oklch(var(--md-sys-color-on-surface) / <alpha-value>)',
         outline: 'oklch(var(--md-sys-color-outline) / <alpha-value>)'
+      },
+      fontSize: {
+        xs: ['calc(var(--md-sys-typescale-base-font-size) * 0.75)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        sm: ['calc(var(--md-sys-typescale-base-font-size) * 0.875)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        base: ['var(--md-sys-typescale-base-font-size)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        lg: ['calc(var(--md-sys-typescale-base-font-size) * 1.125)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        xl: ['calc(var(--md-sys-typescale-base-font-size) * 1.25)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        '2xl': ['calc(var(--md-sys-typescale-base-font-size) * 1.5)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        '3xl': ['calc(var(--md-sys-typescale-base-font-size) * 1.875)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        '4xl': ['calc(var(--md-sys-typescale-base-font-size) * 2.25)', { lineHeight: 'var(--md-sys-typescale-line-height)' }],
+        '5xl': ['calc(var(--md-sys-typescale-base-font-size) * 3)', { lineHeight: 'var(--md-sys-typescale-line-height)' }]
       }
     }
   }

@@ -41,9 +41,9 @@ export const buttonVariants = cva(
           'bg-[oklch(var(--md-sys-color-tertiary-container))] text-[oklch(var(--md-sys-color-on-tertiary-container))]'
       },
       size: {
-        small: '',
-        medium: '',
-        large: ''
+        small: 'text-sm',
+        medium: 'text-base',
+        large: 'text-lg'
       },
       fullWidth: {
         true: 'w-full'

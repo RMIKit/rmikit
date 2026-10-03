@@ -44,11 +44,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       return 'var(--md-sys-spacing-horizontal)'
     }
 
-    // Determine font size based on size (relative to base font size)
+    // Get font size based on size (use inline styles for real-time updates)
     const getFontSize = () => {
-      if (size === 'small') return 'calc(var(--md-sys-typescale-base-font-size) * 0.875)' // 14px at base 16px
-      if (size === 'large') return 'calc(var(--md-sys-typescale-base-font-size) * 1.125)' // 18px at base 16px
-      return 'var(--md-sys-typescale-base-font-size)' // 16px
+      if (size === 'small') return 'calc(var(--md-sys-typescale-base-font-size) * 0.875)'
+      if (size === 'large') return 'calc(var(--md-sys-typescale-base-font-size) * 1.125)'
+      return 'var(--md-sys-typescale-base-font-size)'
     }
 
     return (
