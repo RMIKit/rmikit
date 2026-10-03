@@ -44,6 +44,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       return 'var(--md-sys-spacing-horizontal)'
     }
 
+    // Determine font size based on size (relative to base font size)
+    const getFontSize = () => {
+      if (size === 'small') return 'calc(var(--md-sys-typescale-base-font-size) * 0.875)' // 14px at base 16px
+      if (size === 'large') return 'calc(var(--md-sys-typescale-base-font-size) * 1.125)' // 18px at base 16px
+      return 'var(--md-sys-typescale-base-font-size)' // 16px
+    }
+
     return (
       <button
         ref={ref}
@@ -56,6 +63,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           paddingBottom: getPaddingVertical(),
           paddingLeft: getPaddingHorizontal(),
           paddingRight: getPaddingHorizontal(),
+          fontSize: getFontSize(),
+          lineHeight: 'var(--md-sys-typescale-line-height)',
+          letterSpacing: 'var(--md-sys-typescale-letter-spacing)',
+          fontFamily: 'var(--md-sys-typescale-font-family-base)',
           // @ts-expect-error - CSS custom properties for pseudo-elements
           '--button-radius': 'var(--md-sys-shape-corner-large)',
           ...style

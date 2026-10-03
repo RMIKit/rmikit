@@ -17,6 +17,11 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
     updateSpacingHorizontal,
     updateSpacingVertical,
     updateElevationBase,
+    updateTypographyBaseFontFamily,
+    updateTypographyAccentFontFamily,
+    updateTypographyBaseFontSize,
+    updateTypographyLineHeight,
+    updateTypographyLetterSpacing,
     resetTokens,
     downloadConfig,
     downloadCSS,
@@ -49,6 +54,23 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
     { key: 'primary', label: 'Primary', description: 'Main brand color' },
     { key: 'secondary', label: 'Secondary', description: 'Optional accent color' },
     { key: 'tertiary', label: 'Tertiary', description: 'Optional complementary color' }
+  ]
+
+  const fontOptions = [
+    { value: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', label: 'System Default' },
+    { value: 'Inter, sans-serif', label: 'Inter' },
+    { value: 'Roboto, sans-serif', label: 'Roboto' },
+    { value: 'Open Sans, sans-serif', label: 'Open Sans' },
+    { value: 'Lato, sans-serif', label: 'Lato' },
+    { value: 'Montserrat, sans-serif', label: 'Montserrat' },
+    { value: 'Poppins, sans-serif', label: 'Poppins' },
+    { value: 'Raleway, sans-serif', label: 'Raleway' },
+    { value: 'Nunito, sans-serif', label: 'Nunito' },
+    { value: 'Work Sans, sans-serif', label: 'Work Sans' },
+    { value: 'Playfair Display, serif', label: 'Playfair Display' },
+    { value: 'Merriweather, serif', label: 'Merriweather' },
+    { value: 'JetBrains Mono, monospace', label: 'JetBrains Mono' },
+    { value: 'Fira Code, monospace', label: 'Fira Code' }
   ]
 
   const sidebarContent = (
@@ -239,6 +261,146 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                 <span>8</span>
               </div>
               <p className="text-xs opacity-60">Controls shadow blur and spread intensity. More visible in light mode.</p>
+            </div>
+          </section>
+
+          {/* Typography Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">🔤 Typography</h3>
+            <div className="space-y-4">
+              {/* Base Font Family */}
+              <div className="space-y-2">
+                <div>
+                  <label className="text-sm font-medium">Base Font Family</label>
+                  <p className="text-xs opacity-60">Primary font for body text</p>
+                </div>
+                <select
+                  value={tokens.typography.baseFontFamily}
+                  onChange={(e) => updateTypographyBaseFontFamily(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg cursor-pointer border-2"
+                  style={{
+                    backgroundColor: 'oklch(var(--md-sys-color-surface-container))',
+                    borderColor: 'oklch(var(--md-sys-color-outline))',
+                    color: 'oklch(var(--md-sys-color-on-surface))'
+                  }}
+                >
+                  {fontOptions.map((font) => (
+                    <option key={font.value} value={font.value}>
+                      {font.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Accent Font Family */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="text-sm font-medium">Accent Font Family</label>
+                    <p className="text-xs opacity-60">For headings & emphasis</p>
+                  </div>
+                  {tokens.typography.accentFontFamily && (
+                    <button
+                      onClick={() => updateTypographyAccentFontFamily(undefined)}
+                      className="text-xs px-2 py-1 rounded cursor-pointer"
+                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {tokens.typography.accentFontFamily ? (
+                  <select
+                    value={tokens.typography.accentFontFamily}
+                    onChange={(e) => updateTypographyAccentFontFamily(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg cursor-pointer border-2"
+                    style={{
+                      backgroundColor: 'oklch(var(--md-sys-color-surface-container))',
+                      borderColor: 'oklch(var(--md-sys-color-outline))',
+                      color: 'oklch(var(--md-sys-color-on-surface))'
+                    }}
+                  >
+                    {fontOptions.map((font) => (
+                      <option key={font.value} value={font.value}>
+                        {font.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <button
+                    onClick={() => updateTypographyAccentFontFamily('Playfair Display, serif')}
+                    className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-secondary-container)',
+                      color: 'var(--md-sys-color-on-secondary-container)'
+                    }}
+                  >
+                    + Add Accent Font
+                  </button>
+                )}
+              </div>
+
+              {/* Base Font Size */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Base Font Size</label>
+                  <span className="text-xs opacity-60">{tokens.typography.baseFontSize}px</span>
+                </div>
+                <input
+                  type="range"
+                  value={tokens.typography.baseFontSize}
+                  onChange={(e) => updateTypographyBaseFontSize(parseInt(e.target.value))}
+                  min="12"
+                  max="20"
+                  className="w-full cursor-pointer"
+                />
+                <div className="flex justify-between text-xs opacity-60">
+                  <span>12px</span>
+                  <span>20px</span>
+                </div>
+              </div>
+
+              {/* Line Height */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Line Height</label>
+                  <span className="text-xs opacity-60">{tokens.typography.lineHeight.toFixed(2)}</span>
+                </div>
+                <input
+                  type="range"
+                  value={tokens.typography.lineHeight}
+                  onChange={(e) => updateTypographyLineHeight(parseFloat(e.target.value))}
+                  min="1"
+                  max="2"
+                  step="0.05"
+                  className="w-full cursor-pointer"
+                />
+                <div className="flex justify-between text-xs opacity-60">
+                  <span>1.0</span>
+                  <span>2.0</span>
+                </div>
+              </div>
+
+              {/* Letter Spacing */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium">Letter Spacing</label>
+                  <span className="text-xs opacity-60">{tokens.typography.letterSpacing}px</span>
+                </div>
+                <input
+                  type="range"
+                  value={tokens.typography.letterSpacing}
+                  onChange={(e) => updateTypographyLetterSpacing(parseFloat(e.target.value))}
+                  min="-1"
+                  max="2"
+                  step="0.1"
+                  className="w-full cursor-pointer"
+                />
+                <div className="flex justify-between text-xs opacity-60">
+                  <span>-1px</span>
+                  <span>2px</span>
+                </div>
+              </div>
             </div>
           </section>
 

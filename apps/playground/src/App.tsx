@@ -35,7 +35,9 @@ function App() {
             🎨 Theme
           </button>
         </div>
-        <h1 className="text-5xl font-bold mb-2">React Material 3 Component Library</h1>
+        <h1 className="text-5xl font-bold mb-2" style={{ fontFamily: 'var(--md-sys-typescale-font-family-accent)' }}>
+          React Material 3 Component Library
+        </h1>
         <p className="text-xl opacity-80">
           Material Design 3 components built with React, TypeScript, and Tailwind CSS
         </p>
@@ -45,7 +47,9 @@ function App() {
         {/* Button Component */}
         <section className="space-y-8">
           <div>
-            <h2 className="text-3xl font-bold mb-2">Button</h2>
+            <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: 'var(--md-sys-typescale-font-family-accent)' }}>
+              Button
+            </h2>
             <p className="text-lg opacity-70 mb-6">
               Material Design 3 buttons with multiple variants and sizes
             </p>
@@ -53,7 +57,9 @@ function App() {
 
           {/* Variants - Primary */}
           <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Primary Color Variants</h3>
+            <h3 className="text-xl font-semibold" style={{ fontFamily: 'var(--md-sys-typescale-font-family-accent)' }}>
+              Primary Color Variants
+            </h3>
             <div className="flex flex-wrap gap-4">
               <Button variant="filled">Filled</Button>
               <Button variant="outlined">Outlined</Button>

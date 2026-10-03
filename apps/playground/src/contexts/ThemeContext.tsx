@@ -26,6 +26,18 @@ export interface DesignTokens {
   elevation: {
     base: number // base elevation level, others scale from this
   }
+  typography: {
+    baseFontFamily: string // base/body font family
+    accentFontFamily?: string // optional accent/display font family for headings
+    baseFontSize: number // base font size in px (rem calculation base)
+    fontWeight: {
+      regular: number
+      medium: number
+      bold: number
+    }
+    lineHeight: number // multiplier for line height (e.g., 1.5 = 150%)
+    letterSpacing: number // in px
+  }
 }
 
 const defaultTokens: DesignTokens = {
@@ -44,6 +56,17 @@ const defaultTokens: DesignTokens = {
   },
   elevation: {
     base: 1 // base level, generates level1-5 by scaling
+  },
+  typography: {
+    baseFontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+    baseFontSize: 16, // 16px = 1rem
+    fontWeight: {
+      regular: 400,
+      medium: 500,
+      bold: 700
+    },
+    lineHeight: 1.5, // 150%
+    letterSpacing: 0 // 0px
   }
 }
 
@@ -57,6 +80,12 @@ interface ThemeContextType {
   updateSpacingHorizontal: (horizontal: number) => void
   updateSpacingVertical: (vertical: number) => void
   updateElevationBase: (base: number) => void
+  updateTypographyBaseFontFamily: (baseFontFamily: string) => void
+  updateTypographyAccentFontFamily: (accentFontFamily: string | undefined) => void
+  updateTypographyBaseFontSize: (baseFontSize: number) => void
+  updateTypographyFontWeight: (weightKey: keyof DesignTokens['typography']['fontWeight'], weight: number) => void
+  updateTypographyLineHeight: (lineHeight: number) => void
+  updateTypographyLetterSpacing: (letterSpacing: number) => void
   resetTokens: () => void
   downloadConfig: () => void
   downloadCSS: () => void
@@ -168,6 +197,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.setProperty('--md-sys-elevation-level3', generateElevation(3))
     root.style.setProperty('--md-sys-elevation-level4', generateElevation(4))
     root.style.setProperty('--md-sys-elevation-level5', generateElevation(5))
+
+    // Apply typography tokens
+    root.style.setProperty('--md-sys-typescale-font-family-base', tokens.typography.baseFontFamily)
+    root.style.setProperty('--md-sys-typescale-font-family-accent', tokens.typography.accentFontFamily || tokens.typography.baseFontFamily)
+    root.style.setProperty('--md-sys-typescale-base-font-size', `${tokens.typography.baseFontSize}px`)
+    root.style.setProperty('--md-sys-typescale-font-weight-regular', tokens.typography.fontWeight.regular.toString())
+    root.style.setProperty('--md-sys-typescale-font-weight-medium', tokens.typography.fontWeight.medium.toString())
+    root.style.setProperty('--md-sys-typescale-font-weight-bold', tokens.typography.fontWeight.bold.toString())
+    root.style.setProperty('--md-sys-typescale-line-height', tokens.typography.lineHeight.toString())
+    root.style.setProperty('--md-sys-typescale-letter-spacing', `${tokens.typography.letterSpacing}px`)
+
+    // Apply to body element (use base font family)
+    document.body.style.fontFamily = tokens.typography.baseFontFamily
+    document.body.style.fontSize = `${tokens.typography.baseFontSize}px`
+    document.body.style.lineHeight = tokens.typography.lineHeight.toString()
+    document.body.style.letterSpacing = `${tokens.typography.letterSpacing}px`
   }, [tokens, isDarkMode])
 
   const updateSeedColor = (
@@ -205,6 +250,54 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTokens((prev) => ({
       ...prev,
       elevation: { base }
+    }))
+  }
+
+  const updateTypographyBaseFontFamily = (baseFontFamily: string) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: { ...prev.typography, baseFontFamily }
+    }))
+  }
+
+  const updateTypographyAccentFontFamily = (accentFontFamily: string | undefined) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: { ...prev.typography, accentFontFamily }
+    }))
+  }
+
+  const updateTypographyBaseFontSize = (baseFontSize: number) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: { ...prev.typography, baseFontSize }
+    }))
+  }
+
+  const updateTypographyFontWeight = (
+    weightKey: keyof DesignTokens['typography']['fontWeight'],
+    weight: number
+  ) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: {
+        ...prev.typography,
+        fontWeight: { ...prev.typography.fontWeight, [weightKey]: weight }
+      }
+    }))
+  }
+
+  const updateTypographyLineHeight = (lineHeight: number) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: { ...prev.typography, lineHeight }
+    }))
+  }
+
+  const updateTypographyLetterSpacing = (letterSpacing: number) => {
+    setTokens((prev) => ({
+      ...prev,
+      typography: { ...prev.typography, letterSpacing }
     }))
   }
 
@@ -303,6 +396,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   --md-sys-elevation-level3: ${generateElevation(3)};
   --md-sys-elevation-level4: ${generateElevation(4)};
   --md-sys-elevation-level5: ${generateElevation(5)};
+
+  /* Typography */
+  --md-sys-typescale-font-family-base: ${tokens.typography.baseFontFamily};
+  --md-sys-typescale-font-family-accent: ${tokens.typography.accentFontFamily || tokens.typography.baseFontFamily};
+  --md-sys-typescale-base-font-size: ${tokens.typography.baseFontSize}px;
+  --md-sys-typescale-font-weight-regular: ${tokens.typography.fontWeight.regular};
+  --md-sys-typescale-font-weight-medium: ${tokens.typography.fontWeight.medium};
+  --md-sys-typescale-font-weight-bold: ${tokens.typography.fontWeight.bold};
+  --md-sys-typescale-line-height: ${tokens.typography.lineHeight};
+  --md-sys-typescale-letter-spacing: ${tokens.typography.letterSpacing}px;
 }
 `
 
@@ -331,6 +434,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         updateSpacingHorizontal,
         updateSpacingVertical,
         updateElevationBase,
+        updateTypographyBaseFontFamily,
+        updateTypographyAccentFontFamily,
+        updateTypographyBaseFontSize,
+        updateTypographyFontWeight,
+        updateTypographyLineHeight,
+        updateTypographyLetterSpacing,
         resetTokens,
         downloadConfig,
         downloadCSS,
