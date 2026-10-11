@@ -53,3 +53,108 @@ body {
   background-color: oklch(var(--md-sys-color-surface));
   color: oklch(var(--md-sys-color-on-surface));
 }
+
+/* Force native select dropdowns to use light scheme */
+:root[data-theme="light"] select {
+  color-scheme: light !important;
+}
+
+:root[data-theme="light"] select option {
+  background-color: white !important;
+  color: black !important;
+}
+
+/* In dark mode, use dark scheme */
+:root[data-theme="dark"] select {
+  color-scheme: dark !important;
+}
+
+:root[data-theme="dark"] select option {
+  background-color: #1e1e1e !important;
+  color: white !important;
+}
+
+/* Additional aggressive styling for webkit browsers */
+:root[data-theme="light"] select option:checked {
+  background-color: #e0e0e0 !important;
+  color: black !important;
+}
+
+:root[data-theme="dark"] select option:checked {
+  background-color: #333 !important;
+  color: white !important;
+}
+
+/* Checkbox and Radio styling with theme colors */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: oklch(var(--md-sys-color-primary));
+  cursor: pointer;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+/* Slider (range input) styling with theme colors */
+input[type="range"] {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: oklch(var(--md-sys-color-outline-variant, 0.8 0.01 286));
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) - Track */
+input[type="range"]::-webkit-slider-track {
+  background: transparent;
+  border: none;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) - Thumb */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: oklch(var(--md-sys-color-primary));
+  cursor: pointer;
+  border: none;
+}
+
+/* Firefox - Track */
+input[type="range"]::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* Firefox - Thumb */
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: oklch(var(--md-sys-color-primary));
+  cursor: pointer;
+  border: none;
+}
+
+/* Disabled state */
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+
+input[type="range"]:disabled::-moz-range-thumb {
+  cursor: not-allowed;
+}

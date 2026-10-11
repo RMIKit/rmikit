@@ -15,6 +15,11 @@ export interface DesignTokens {
     neutral?: string
     error?: string
   }
+  surfaceColors: {
+    outline?: string // border color for outlined components
+    surfaceVariant?: string // background for filled text fields
+    onSurfaceVariant?: string // text on surface variant
+  }
   borderRadius: {
     base: number // base value in px, small=2x, medium=3x, large=4x
     full: string // for fully rounded (e.g., 9999px)
@@ -46,6 +51,9 @@ const defaultTokens: DesignTokens = {
     secondary: '#625B71', // Material Neutral Variant (muted purple-grey)
     tertiary: '#7D5260' // Material Tertiary (rosy mauve)
   },
+  surfaceColors: {
+    // Optional overrides - if not set, will use MD3 generated colors
+  },
   borderRadius: {
     base: 4, // 4px base, small=2x, medium=3x, large=4x
     full: '50%' // for fully rounded elements (circles, pills)
@@ -76,6 +84,7 @@ interface ThemeContextType {
   isDarkMode: boolean
   setDarkMode: (dark: boolean) => void
   updateSeedColor: (colorKey: keyof DesignTokens['seedColors'], color: string | undefined) => void
+  updateSurfaceColor: (colorKey: keyof DesignTokens['surfaceColors'], color: string | undefined) => void
   updateBorderRadiusBase: (base: number) => void
   updateSpacingHorizontal: (horizontal: number) => void
   updateSpacingVertical: (vertical: number) => void
@@ -160,13 +169,39 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     root.style.setProperty('--md-sys-color-surface', argbToOklchVars(scheme.surface))
     root.style.setProperty('--md-sys-color-on-surface', argbToOklchVars(scheme.onSurface))
-    root.style.setProperty('--md-sys-color-surface-variant', argbToOklchVars(scheme.surfaceVariant))
-    root.style.setProperty('--md-sys-color-on-surface-variant', argbToOklchVars(scheme.onSurfaceVariant))
     root.style.setProperty('--md-sys-color-surface-container-low', argbToOklchVars(scheme.surfaceContainerLow))
     root.style.setProperty('--md-sys-color-surface-container', argbToOklchVars(scheme.surfaceContainer))
     root.style.setProperty('--md-sys-color-surface-container-high', argbToOklchVars(scheme.surfaceContainerHigh))
+    root.style.setProperty('--md-sys-color-surface-container-highest', argbToOklchVars(scheme.surfaceContainerHighest))
 
-    root.style.setProperty('--md-sys-color-outline', argbToOklchVars(scheme.outline))
+    // Surface colors with custom overrides
+    if (tokens.surfaceColors.outline) {
+      const outlineOklch = oklch(tokens.surfaceColors.outline)
+      if (outlineOklch) {
+        root.style.setProperty('--md-sys-color-outline', `${outlineOklch.l.toFixed(3)} ${(outlineOklch.c || 0).toFixed(3)} ${(outlineOklch.h || 0).toFixed(2)}`)
+      }
+    } else {
+      root.style.setProperty('--md-sys-color-outline', argbToOklchVars(scheme.outline))
+    }
+
+    if (tokens.surfaceColors.surfaceVariant) {
+      const surfaceVariantOklch = oklch(tokens.surfaceColors.surfaceVariant)
+      if (surfaceVariantOklch) {
+        root.style.setProperty('--md-sys-color-surface-variant', `${surfaceVariantOklch.l.toFixed(3)} ${(surfaceVariantOklch.c || 0).toFixed(3)} ${(surfaceVariantOklch.h || 0).toFixed(2)}`)
+      }
+    } else {
+      root.style.setProperty('--md-sys-color-surface-variant', argbToOklchVars(scheme.surfaceVariant))
+    }
+
+    if (tokens.surfaceColors.onSurfaceVariant) {
+      const onSurfaceVariantOklch = oklch(tokens.surfaceColors.onSurfaceVariant)
+      if (onSurfaceVariantOklch) {
+        root.style.setProperty('--md-sys-color-on-surface-variant', `${onSurfaceVariantOklch.l.toFixed(3)} ${(onSurfaceVariantOklch.c || 0).toFixed(3)} ${(onSurfaceVariantOklch.h || 0).toFixed(2)}`)
+      }
+    } else {
+      root.style.setProperty('--md-sys-color-on-surface-variant', argbToOklchVars(scheme.onSurfaceVariant))
+    }
+
     root.style.setProperty('--md-sys-color-outline-variant', argbToOklchVars(scheme.outlineVariant))
 
     root.style.setProperty('--md-sys-color-background', argbToOklchVars(scheme.background))
@@ -213,6 +248,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.body.style.fontSize = `${tokens.typography.baseFontSize}px`
     document.body.style.lineHeight = tokens.typography.lineHeight.toString()
     document.body.style.letterSpacing = `${tokens.typography.letterSpacing}px`
+
+    // Set data attribute for dark mode to control native form elements
+    root.setAttribute('data-theme', isDarkMode ? 'dark' : 'light')
   }, [tokens, isDarkMode])
 
   const updateSeedColor = (
@@ -222,6 +260,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTokens((prev) => ({
       ...prev,
       seedColors: { ...prev.seedColors, [colorKey]: color }
+    }))
+  }
+
+  const updateSurfaceColor = (
+    colorKey: keyof DesignTokens['surfaceColors'],
+    color: string | undefined
+  ) => {
+    setTokens((prev) => ({
+      ...prev,
+      surfaceColors: { ...prev.surfaceColors, [colorKey]: color }
     }))
   }
 
@@ -430,6 +478,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         isDarkMode,
         setDarkMode,
         updateSeedColor,
+        updateSurfaceColor,
         updateBorderRadiusBase,
         updateSpacingHorizontal,
         updateSpacingVertical,

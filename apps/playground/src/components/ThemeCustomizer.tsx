@@ -13,6 +13,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
     isDarkMode,
     setDarkMode,
     updateSeedColor,
+    updateSurfaceColor,
     updateBorderRadiusBase,
     updateSpacingHorizontal,
     updateSpacingVertical,
@@ -170,6 +171,133 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
             </div>
           </section>
 
+          {/* Surface Colors Section */}
+          <section className="mb-8">
+            <h3 className="text-lg font-semibold mb-4">🎨 Surface & Outline Colors</h3>
+            <p className="text-sm opacity-70 mb-4">
+              Customize colors for text field backgrounds and borders (optional overrides)
+            </p>
+
+            <div className="space-y-4">
+              {/* Outline Color */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="block text-sm font-medium">Outline Color</label>
+                    <p className="text-xs opacity-60">Border color for outlined text fields</p>
+                  </div>
+                  {tokens.surfaceColors.outline && (
+                    <button
+                      onClick={() => updateSurfaceColor('outline', undefined)}
+                      className="text-xs px-2 py-1 rounded cursor-pointer"
+                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {tokens.surfaceColors.outline ? (
+                  <input
+                    type="color"
+                    value={tokens.surfaceColors.outline}
+                    onChange={(e) => updateSurfaceColor('outline', e.target.value)}
+                    className="w-full h-12 rounded-lg cursor-pointer border-2"
+                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                  />
+                ) : (
+                  <button
+                    onClick={() => updateSurfaceColor('outline', '#79747E')}
+                    className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-secondary-container)',
+                      color: 'var(--md-sys-color-on-secondary-container)'
+                    }}
+                  >
+                    + Customize Outline Color
+                  </button>
+                )}
+              </div>
+
+              {/* Surface Variant Color */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="block text-sm font-medium">Surface Variant</label>
+                    <p className="text-xs opacity-60">Background for filled text fields</p>
+                  </div>
+                  {tokens.surfaceColors.surfaceVariant && (
+                    <button
+                      onClick={() => updateSurfaceColor('surfaceVariant', undefined)}
+                      className="text-xs px-2 py-1 rounded cursor-pointer"
+                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {tokens.surfaceColors.surfaceVariant ? (
+                  <input
+                    type="color"
+                    value={tokens.surfaceColors.surfaceVariant}
+                    onChange={(e) => updateSurfaceColor('surfaceVariant', e.target.value)}
+                    className="w-full h-12 rounded-lg cursor-pointer border-2"
+                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                  />
+                ) : (
+                  <button
+                    onClick={() => updateSurfaceColor('surfaceVariant', '#E7E0EC')}
+                    className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-secondary-container)',
+                      color: 'var(--md-sys-color-on-secondary-container)'
+                    }}
+                  >
+                    + Customize Surface Variant
+                  </button>
+                )}
+              </div>
+
+              {/* On Surface Variant Color */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <label className="block text-sm font-medium">On Surface Variant</label>
+                    <p className="text-xs opacity-60">Text color on surface variant</p>
+                  </div>
+                  {tokens.surfaceColors.onSurfaceVariant && (
+                    <button
+                      onClick={() => updateSurfaceColor('onSurfaceVariant', undefined)}
+                      className="text-xs px-2 py-1 rounded cursor-pointer"
+                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                {tokens.surfaceColors.onSurfaceVariant ? (
+                  <input
+                    type="color"
+                    value={tokens.surfaceColors.onSurfaceVariant}
+                    onChange={(e) => updateSurfaceColor('onSurfaceVariant', e.target.value)}
+                    className="w-full h-12 rounded-lg cursor-pointer border-2"
+                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                  />
+                ) : (
+                  <button
+                    onClick={() => updateSurfaceColor('onSurfaceVariant', '#49454F')}
+                    className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--md-sys-color-secondary-container)',
+                      color: 'var(--md-sys-color-on-secondary-container)'
+                    }}
+                  >
+                    + Customize On Surface Variant
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
+
           {/* Border Radius Section */}
           <section className="mb-8">
             <h3 className="text-lg font-semibold mb-4">📐 Border Radius</h3>
@@ -279,7 +407,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                   onChange={(e) => updateTypographyBaseFontFamily(e.target.value)}
                   className="w-full px-3 py-2 rounded-lg cursor-pointer border-2"
                   style={{
-                    backgroundColor: 'oklch(var(--md-sys-color-surface-container))',
+                    backgroundColor: 'oklch(var(--md-sys-color-surface))',
                     borderColor: 'oklch(var(--md-sys-color-outline))',
                     color: 'oklch(var(--md-sys-color-on-surface))'
                   }}
@@ -315,7 +443,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     onChange={(e) => updateTypographyAccentFontFamily(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg cursor-pointer border-2"
                     style={{
-                      backgroundColor: 'oklch(var(--md-sys-color-surface-container))',
+                      backgroundColor: 'oklch(var(--md-sys-color-surface))',
                       borderColor: 'oklch(var(--md-sys-color-outline))',
                       color: 'oklch(var(--md-sys-color-on-surface))'
                     }}

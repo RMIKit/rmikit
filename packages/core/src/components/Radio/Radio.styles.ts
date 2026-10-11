@@ -1,0 +1,37 @@
+import { cva } from 'class-variance-authority'
+
+export const radioContainerVariants = cva(['inline-flex', 'items-center', 'gap-2'])
+
+export const radioInputVariants = cva(
+  ['cursor-pointer', 'transition-all duration-200'],
+  {
+    variants: {
+      size: {
+        small: 'w-4 h-4',
+        medium: 'w-5 h-5',
+        large: 'w-6 h-6'
+      }
+    },
+    defaultVariants: {
+      size: 'medium'
+    }
+  }
+)
+
+export const radioLabelVariants = cva(['cursor-pointer'], {
+  variants: {
+    size: {
+      small: 'text-sm',
+      medium: 'text-base',
+      large: 'text-lg'
+    },
+    error: {
+      true: 'text-[oklch(var(--md-sys-color-error))]',
+      false: 'text-[oklch(var(--md-sys-color-on-surface))]'
+    }
+  },
+  defaultVariants: {
+    size: 'medium',
+    error: false
+  }
+})
