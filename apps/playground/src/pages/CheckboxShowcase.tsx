@@ -269,8 +269,8 @@ export function CheckboxShowcase() {
           <div
             className="p-4 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Current State:</p>
@@ -301,7 +301,8 @@ export function CheckboxShowcase() {
         <form
           className="space-y-4 max-w-md p-6 rounded-lg"
           style={{
-            backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+            backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+            color: 'oklch(var(--md-sys-color-on-secondary-container))'
           }}
           onSubmit={handleSubmit}
         >

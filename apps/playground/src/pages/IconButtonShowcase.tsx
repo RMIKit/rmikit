@@ -210,7 +210,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <div className="flex flex-wrap gap-2">
@@ -245,7 +246,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <div className="flex flex-wrap gap-2 justify-center items-center">
@@ -268,7 +270,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <div className="flex justify-between items-center">
@@ -322,7 +325,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg inline-flex gap-1"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <IconButton variant="text" icon={<span>✏️</span>} />
@@ -341,7 +345,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg inline-flex gap-1"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <IconButton variant="text" icon={<span>⊞</span>} />
@@ -360,7 +365,8 @@ export function IconButtonShowcase() {
             <div
               className="p-4 rounded-lg inline-flex gap-1"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <IconButton variant="outlined" icon={<span>❤️</span>} />
@@ -395,12 +401,13 @@ export function IconButtonShowcase() {
           <div
             className="max-w-lg p-6 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Article
             </h3>
@@ -453,12 +460,13 @@ export function IconButtonShowcase() {
           <div
             className="max-w-lg p-6 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Quick Settings
             </h3>
@@ -467,13 +475,13 @@ export function IconButtonShowcase() {
                 <div>
                   <p
                     className="font-medium"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Notifications
                   </p>
                   <p
                     className="text-sm opacity-60"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     {notifications ? 'Enabled' : 'Disabled'}
                   </p>
@@ -492,13 +500,13 @@ export function IconButtonShowcase() {
                   <div>
                     <p
                       className="font-medium"
-                      style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                      style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                     >
                       Volume
                     </p>
                     <p
                       className="text-sm opacity-60"
-                      style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                      style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                     >
                       {volume ? 'On' : 'Muted'}
                     </p>

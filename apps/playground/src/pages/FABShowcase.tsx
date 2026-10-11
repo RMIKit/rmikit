@@ -216,19 +216,20 @@ export function FABShowcase() {
             <div
               className="relative h-64 rounded-lg overflow-hidden"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <div className="p-6">
                 <p
                   className="font-medium mb-2"
-                  style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                  style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                 >
                   Content Area
                 </p>
                 <p
                   className="text-sm opacity-60"
-                  style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                  style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                 >
                   The FAB is positioned in the bottom right corner, the most common placement.
                 </p>
@@ -249,19 +250,20 @@ export function FABShowcase() {
             <div
               className="relative h-64 rounded-lg overflow-hidden"
               style={{
-                backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+                backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                color: 'oklch(var(--md-sys-color-on-secondary-container))'
               }}
             >
               <div className="p-6">
                 <p
                   className="font-medium mb-2"
-                  style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                  style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                 >
                   Content Area
                 </p>
                 <p
                   className="text-sm opacity-60"
-                  style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                  style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                 >
                   FAB centered at the bottom, useful for mobile layouts.
                 </p>
@@ -297,13 +299,14 @@ export function FABShowcase() {
           <div
             className="relative h-80 rounded-lg overflow-hidden"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <div className="p-6">
               <h3
                 className="text-xl font-semibold mb-4"
-                style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
               >
                 Task List
               </h3>
@@ -333,8 +336,8 @@ export function FABShowcase() {
           <div
             className="p-6 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">FAB Clicks:</p>

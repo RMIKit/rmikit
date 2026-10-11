@@ -266,8 +266,8 @@ export function RadioShowcase() {
           <div
             className="p-4 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Selected Value:</p>
@@ -329,8 +329,8 @@ export function RadioShowcase() {
           <div
             className="p-4 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Selected Payment Method:</p>
@@ -363,14 +363,15 @@ export function RadioShowcase() {
         <form
           className="space-y-6 max-w-lg p-6 rounded-lg"
           style={{
-            backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+            backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+            color: 'oklch(var(--md-sys-color-on-secondary-container))'
           }}
           onSubmit={handleFormSubmit}
         >
           <div>
             <h3
               className="text-lg font-medium mb-3"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Select your plan *
             </h3>
@@ -413,7 +414,7 @@ export function RadioShowcase() {
           <div>
             <h3
               className="text-lg font-medium mb-3"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Preferred delivery time *
             </h3>

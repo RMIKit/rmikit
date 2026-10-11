@@ -174,6 +174,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.setProperty('--md-sys-color-surface-container-high', argbToOklchVars(scheme.surfaceContainerHigh))
     root.style.setProperty('--md-sys-color-surface-container-highest', argbToOklchVars(scheme.surfaceContainerHighest))
 
+    // Set on-surface-container to match on-surface for proper contrast
+    root.style.setProperty('--md-sys-color-on-surface-container', argbToOklchVars(scheme.onSurface))
+
     // Surface colors with custom overrides
     if (tokens.surfaceColors.outline) {
       const outlineOklch = oklch(tokens.surfaceColors.outline)

@@ -239,8 +239,8 @@ export function ChipShowcase() {
           <div
             className="p-4 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Selected Filters:</p>

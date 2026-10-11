@@ -190,8 +190,8 @@ export function SwitchShowcase() {
           <div
             className="p-4 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Current State:</p>
@@ -222,13 +222,14 @@ export function SwitchShowcase() {
         <div
           className="max-w-lg p-6 rounded-lg space-y-6"
           style={{
-            backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+            backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+            color: 'oklch(var(--md-sys-color-on-secondary-container))'
           }}
         >
           <div>
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Appearance
             </h3>
@@ -237,13 +238,13 @@ export function SwitchShowcase() {
                 <div>
                   <p
                     className="font-medium"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Dark Mode
                   </p>
                   <p
                     className="text-sm opacity-60"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Use dark theme across the application
                   </p>
@@ -264,7 +265,7 @@ export function SwitchShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Notifications
             </h3>
@@ -273,13 +274,13 @@ export function SwitchShowcase() {
                 <div>
                   <p
                     className="font-medium"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Push Notifications
                   </p>
                   <p
                     className="text-sm opacity-60"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Receive push notifications
                   </p>
@@ -300,7 +301,7 @@ export function SwitchShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Editor
             </h3>
@@ -309,13 +310,13 @@ export function SwitchShowcase() {
                 <div>
                   <p
                     className="font-medium"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Auto-save
                   </p>
                   <p
                     className="text-sm opacity-60"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Automatically save changes as you type
                   </p>
@@ -336,7 +337,7 @@ export function SwitchShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Privacy
             </h3>
@@ -345,13 +346,13 @@ export function SwitchShowcase() {
                 <div>
                   <p
                     className="font-medium"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Analytics
                   </p>
                   <p
                     className="text-sm opacity-60"
-                    style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                    style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                   >
                     Help improve our service by sharing usage data
                   </p>
@@ -372,7 +373,7 @@ export function SwitchShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-3"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Current Settings
             </h3>

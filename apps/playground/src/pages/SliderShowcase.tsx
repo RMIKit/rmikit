@@ -248,8 +248,8 @@ export function SliderShowcase() {
           <div
             className="p-6 rounded-lg"
             style={{
-              backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
-              color: 'oklch(var(--md-sys-color-on-surface))'
+              backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+              color: 'oklch(var(--md-sys-color-on-secondary-container))'
             }}
           >
             <p className="font-medium mb-2">Current Value:</p>
@@ -294,13 +294,14 @@ export function SliderShowcase() {
         <div
           className="max-w-lg p-6 rounded-lg space-y-6"
           style={{
-            backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))'
+            backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+            color: 'oklch(var(--md-sys-color-on-secondary-container))'
           }}
         >
           <div>
             <h3
               className="text-lg font-semibold mb-4"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Audio & Display Settings
             </h3>
@@ -311,7 +312,7 @@ export function SliderShowcase() {
                     <span className="text-xl">🔊</span>
                     <p
                       className="font-medium"
-                      style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                      style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                     >
                       Volume
                     </p>
@@ -337,7 +338,7 @@ export function SliderShowcase() {
                     <span className="text-xl">☀️</span>
                     <p
                       className="font-medium"
-                      style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                      style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                     >
                       Brightness
                     </p>
@@ -363,7 +364,7 @@ export function SliderShowcase() {
                     <span className="text-xl">🎨</span>
                     <p
                       className="font-medium"
-                      style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+                      style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
                     >
                       Contrast
                     </p>
@@ -391,7 +392,7 @@ export function SliderShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-3"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Preview
             </h3>
@@ -424,7 +425,7 @@ export function SliderShowcase() {
           >
             <h3
               className="text-lg font-semibold mb-3"
-              style={{ color: 'oklch(var(--md-sys-color-on-surface))' }}
+              style={{ color: 'oklch(var(--md-sys-color-on-secondary-container))' }}
             >
               Current Settings
             </h3>
