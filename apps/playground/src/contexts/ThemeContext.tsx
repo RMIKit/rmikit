@@ -169,10 +169,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     root.style.setProperty('--md-sys-color-surface', argbToOklchVars(scheme.surface))
     root.style.setProperty('--md-sys-color-on-surface', argbToOklchVars(scheme.onSurface))
-    root.style.setProperty('--md-sys-color-surface-container-low', argbToOklchVars(scheme.surfaceContainerLow))
-    root.style.setProperty('--md-sys-color-surface-container', argbToOklchVars(scheme.surfaceContainer))
-    root.style.setProperty('--md-sys-color-surface-container-high', argbToOklchVars(scheme.surfaceContainerHigh))
-    root.style.setProperty('--md-sys-color-surface-container-highest', argbToOklchVars(scheme.surfaceContainerHighest))
+    root.style.setProperty('--md-sys-color-surface-container-low', argbToOklchVars(theme.palettes.neutral.tone(isDarkMode ? 10 : 96)))
+    root.style.setProperty('--md-sys-color-surface-container', argbToOklchVars(theme.palettes.neutral.tone(isDarkMode ? 12 : 94)))
+    root.style.setProperty('--md-sys-color-surface-container-high', argbToOklchVars(theme.palettes.neutral.tone(isDarkMode ? 17 : 92)))
+    root.style.setProperty('--md-sys-color-surface-container-highest', argbToOklchVars(theme.palettes.neutral.tone(isDarkMode ? 22 : 90)))
 
     // Set on-surface-container to match on-surface for proper contrast
     root.style.setProperty('--md-sys-color-on-surface-container', argbToOklchVars(scheme.onSurface))

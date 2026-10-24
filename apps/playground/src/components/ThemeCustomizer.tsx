@@ -78,8 +78,8 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
     <div
         className="fixed top-0 h-full w-96 transition-all duration-300 overflow-y-auto border-l-4 border-t-2 border-b-2"
         style={{
-          backgroundColor: 'oklch(var(--md-sys-color-surface-variant))',
-          color: 'var(--md-sys-color-on-surface)',
+          backgroundColor: 'oklch(var(--md-sys-color-surface-container-low))',
+          color: 'oklch(var(--md-sys-color-on-surface))',
           borderLeftColor: 'oklch(var(--md-sys-color-primary))',
           borderTopColor: 'oklch(var(--md-sys-color-primary))',
           borderBottomColor: 'oklch(var(--md-sys-color-primary))',
@@ -95,14 +95,14 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
             <button
               onClick={() => setIsOpen(false)}
               className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors"
-              style={{ backgroundColor: 'var(--md-sys-color-secondary-container)' }}
+              style={{ backgroundColor: 'oklch(var(--md-sys-color-secondary-container))' }}
             >
               ✕
             </button>
           </div>
 
           {/* Dark Mode Toggle */}
-          <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'var(--md-sys-color-surface-container-low)' }}>
+          <div className="mb-6 p-4 rounded-lg" style={{ backgroundColor: 'oklch(var(--md-sys-color-surface-container-high))' }}>
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-semibold">Theme Mode</h3>
@@ -112,8 +112,8 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                 onClick={() => setDarkMode(!isDarkMode)}
                 className="px-4 py-2 rounded-full font-medium cursor-pointer"
                 style={{
-                  backgroundColor: 'var(--md-sys-color-primary)',
-                  color: 'var(--md-sys-color-on-primary)'
+                  backgroundColor: 'oklch(var(--md-sys-color-primary))',
+                  color: 'oklch(var(--md-sys-color-on-primary))'
                 }}
               >
                 {isDarkMode ? '🌙 Dark' : '☀️ Light'}
@@ -140,7 +140,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                       <button
                         onClick={() => updateSeedColor(key, undefined)}
                         className="text-xs px-2 py-1 rounded cursor-pointer"
-                        style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                        style={{ backgroundColor: 'oklch(var(--md-sys-color-error-container))' }}
                       >
                         Clear
                       </button>
@@ -152,15 +152,15 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     onChange={(e) => updateSeedColor(key, e.target.value)}
                     disabled={key !== 'primary' && !tokens.seedColors[key]}
                     className="w-full h-12 rounded-lg cursor-pointer border-2"
-                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                    style={{ borderColor: 'oklch(var(--md-sys-color-outline))' }}
                   />
                   {key !== 'primary' && !tokens.seedColors[key] && (
                     <button
                       onClick={() => updateSeedColor(key, '#6750A4')}
                       className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
                       style={{
-                        backgroundColor: 'var(--md-sys-color-secondary-container)',
-                        color: 'var(--md-sys-color-on-secondary-container)'
+                        backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                        color: 'oklch(var(--md-sys-color-on-secondary-container))'
                       }}
                     >
                       + Add {label}
@@ -190,7 +190,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     <button
                       onClick={() => updateSurfaceColor('outline', undefined)}
                       className="text-xs px-2 py-1 rounded cursor-pointer"
-                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                      style={{ backgroundColor: 'oklch(var(--md-sys-color-error-container))' }}
                     >
                       Clear
                     </button>
@@ -202,15 +202,15 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     value={tokens.surfaceColors.outline}
                     onChange={(e) => updateSurfaceColor('outline', e.target.value)}
                     className="w-full h-12 rounded-lg cursor-pointer border-2"
-                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                    style={{ borderColor: 'oklch(var(--md-sys-color-outline))' }}
                   />
                 ) : (
                   <button
                     onClick={() => updateSurfaceColor('outline', '#79747E')}
                     className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
                     style={{
-                      backgroundColor: 'var(--md-sys-color-secondary-container)',
-                      color: 'var(--md-sys-color-on-secondary-container)'
+                      backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                      color: 'oklch(var(--md-sys-color-on-secondary-container))'
                     }}
                   >
                     + Customize Outline Color
@@ -229,7 +229,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     <button
                       onClick={() => updateSurfaceColor('surfaceVariant', undefined)}
                       className="text-xs px-2 py-1 rounded cursor-pointer"
-                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                      style={{ backgroundColor: 'oklch(var(--md-sys-color-error-container))' }}
                     >
                       Clear
                     </button>
@@ -241,15 +241,15 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     value={tokens.surfaceColors.surfaceVariant}
                     onChange={(e) => updateSurfaceColor('surfaceVariant', e.target.value)}
                     className="w-full h-12 rounded-lg cursor-pointer border-2"
-                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                    style={{ borderColor: 'oklch(var(--md-sys-color-outline))' }}
                   />
                 ) : (
                   <button
                     onClick={() => updateSurfaceColor('surfaceVariant', '#E7E0EC')}
                     className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
                     style={{
-                      backgroundColor: 'var(--md-sys-color-secondary-container)',
-                      color: 'var(--md-sys-color-on-secondary-container)'
+                      backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                      color: 'oklch(var(--md-sys-color-on-secondary-container))'
                     }}
                   >
                     + Customize Surface Variant
@@ -268,7 +268,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     <button
                       onClick={() => updateSurfaceColor('onSurfaceVariant', undefined)}
                       className="text-xs px-2 py-1 rounded cursor-pointer"
-                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                      style={{ backgroundColor: 'oklch(var(--md-sys-color-error-container))' }}
                     >
                       Clear
                     </button>
@@ -280,15 +280,15 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     value={tokens.surfaceColors.onSurfaceVariant}
                     onChange={(e) => updateSurfaceColor('onSurfaceVariant', e.target.value)}
                     className="w-full h-12 rounded-lg cursor-pointer border-2"
-                    style={{ borderColor: 'var(--md-sys-color-outline)' }}
+                    style={{ borderColor: 'oklch(var(--md-sys-color-outline))' }}
                   />
                 ) : (
                   <button
                     onClick={() => updateSurfaceColor('onSurfaceVariant', '#49454F')}
                     className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
                     style={{
-                      backgroundColor: 'var(--md-sys-color-secondary-container)',
-                      color: 'var(--md-sys-color-on-secondary-container)'
+                      backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                      color: 'oklch(var(--md-sys-color-on-secondary-container))'
                     }}
                   >
                     + Customize On Surface Variant
@@ -431,7 +431,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     <button
                       onClick={() => updateTypographyAccentFontFamily(undefined)}
                       className="text-xs px-2 py-1 rounded cursor-pointer"
-                      style={{ backgroundColor: 'var(--md-sys-color-error-container)' }}
+                      style={{ backgroundColor: 'oklch(var(--md-sys-color-error-container))' }}
                     >
                       Clear
                     </button>
@@ -459,8 +459,8 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
                     onClick={() => updateTypographyAccentFontFamily('Playfair Display, serif')}
                     className="w-full py-2 px-4 rounded-full text-sm font-medium cursor-pointer"
                     style={{
-                      backgroundColor: 'var(--md-sys-color-secondary-container)',
-                      color: 'var(--md-sys-color-on-secondary-container)'
+                      backgroundColor: 'oklch(var(--md-sys-color-secondary-container))',
+                      color: 'oklch(var(--md-sys-color-on-secondary-container))'
                     }}
                   >
                     + Add Accent Font
@@ -562,7 +562,7 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
           </section>
 
           {/* Import/Reset Section */}
-          <div className="space-y-3 pt-6 border-t" style={{ borderColor: 'var(--md-sys-color-outline)' }}>
+          <div className="space-y-3 pt-6 border-t" style={{ borderColor: 'oklch(var(--md-sys-color-outline))' }}>
             <button
               onClick={() => fileInputRef.current?.click()}
               className="w-full py-3 px-4 rounded-full font-medium transition-all cursor-pointer border-2"
@@ -586,8 +586,8 @@ export function ThemeCustomizer({ isOpen, setIsOpen }: ThemeCustomizerProps) {
               onClick={resetTokens}
               className="w-full py-3 px-4 rounded-full font-medium border-2 hover:shadow-md transition-all cursor-pointer"
               style={{
-                borderColor: 'var(--md-sys-color-outline)',
-                color: 'var(--md-sys-color-on-surface)'
+                borderColor: 'oklch(var(--md-sys-color-outline))',
+                color: 'oklch(var(--md-sys-color-on-surface))'
               }}
             >
               🔄 Reset to Default

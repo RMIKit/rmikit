@@ -16,7 +16,7 @@ export const FAB = forwardRef<HTMLButtonElement, FABProps>(
     },
     ref
   ) => {
-    const isExtended = extended && label
+    const isExtended = Boolean(extended && label)
 
     return (
       <button

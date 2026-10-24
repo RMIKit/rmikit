@@ -269,7 +269,7 @@ export function FABShowcase() {
                 </p>
               </div>
               <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
-                <FAB variant="secondary" icon={<span>✏️</span>} label="Compose" />
+                <FAB variant="secondary" icon={<span>✏️</span>} label="Compose" extended />
               </div>
             </div>
           </div>
