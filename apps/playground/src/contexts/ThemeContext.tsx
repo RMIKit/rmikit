@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useMemo, type ReactNode } from 'react'
 import {
   argbFromHex,
   themeFromSourceColor,
@@ -106,16 +106,17 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [tokens, setTokens] = useState<DesignTokens>(defaultTokens)
 
-  const [materialTheme, setMaterialTheme] = useState<Theme | null>(null)
+  // Material Design 3 theme derived from the primary seed color
+  const materialTheme = useMemo<Theme>(
+    () => themeFromSourceColor(argbFromHex(tokens.seedColors.primary)),
+    [tokens.seedColors.primary]
+  )
   const [isDarkMode, setIsDarkMode] = useState(() =>
     window.matchMedia('(prefers-color-scheme: dark)').matches
   )
 
   useEffect(() => {
-    // Generate Material Design 3 theme from primary seed color
-    const primaryArgb = argbFromHex(tokens.seedColors.primary)
-    const theme = themeFromSourceColor(primaryArgb)
-    setMaterialTheme(theme)
+    const theme = materialTheme
 
     // Get the appropriate color scheme
     const scheme = isDarkMode ? theme.schemes.dark : theme.schemes.light
@@ -254,7 +255,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     // Set data attribute for dark mode to control native form elements
     root.setAttribute('data-theme', isDarkMode ? 'dark' : 'light')
-  }, [tokens, isDarkMode])
+  }, [tokens, isDarkMode, materialTheme])
 
   const updateSeedColor = (
     colorKey: keyof DesignTokens['seedColors'],

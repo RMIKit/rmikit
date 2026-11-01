@@ -22,7 +22,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
     }
 
     return (
-      <label className={cn(switchContainerVariants())}>
+      <label className={cn(switchContainerVariants(), className)}>
         <input
           ref={ref}
           type="checkbox"
