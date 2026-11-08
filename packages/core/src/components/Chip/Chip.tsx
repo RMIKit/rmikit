@@ -16,13 +16,26 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
       className,
       style,
       onClick,
+      onKeyDown,
       ...props
     },
     ref
   ) => {
+    // A chip with an onClick handler behaves like a (toggle) button.
+    const interactive = Boolean(onClick)
+
     const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
       if (disabled) return
       onClick?.(e)
+    }
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(e)
+      if (e.defaultPrevented || disabled || !interactive || e.target !== e.currentTarget) return
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        e.currentTarget.click()
+      }
     }
 
     const handleDelete = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -34,8 +47,13 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
     return (
       <div
         ref={ref}
+        role={interactive ? 'button' : undefined}
+        tabIndex={interactive && !disabled ? 0 : undefined}
+        aria-pressed={interactive ? selected : undefined}
+        aria-disabled={disabled || undefined}
         className={cn(chipVariants({ variant, size, selected, disabled }), className)}
         onClick={handleClick}
+        onKeyDown={handleKeyDown}
         style={{
           borderRadius: 'var(--md-sys-shape-corner-small)',
           fontFamily: 'var(--md-sys-typescale-font-family-base)',
@@ -43,16 +61,21 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
         }}
         {...props}
       >
-        {icon && <span className="flex items-center">{icon}</span>}
+        {icon && (
+          <span className="flex items-center" aria-hidden="true">
+            {icon}
+          </span>
+        )}
         <span>{label}</span>
         {onDelete && (
           <button
+            type="button"
             onClick={handleDelete}
             disabled={disabled}
             className="flex items-center justify-center w-4 h-4 rounded-full hover:opacity-70 transition-opacity"
-            aria-label="Delete"
+            aria-label={`Remove ${label}`}
           >
-            ✕
+            <span aria-hidden="true">✕</span>
           </button>
         )}
       </div>

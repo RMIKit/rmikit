@@ -52,7 +52,9 @@ describe('Button', () => {
 
   it('shows loading indicator when loading', () => {
     render(<Button loading>Loading</Button>)
-    expect(screen.getByText('⏳')).toBeInTheDocument()
+    const button = screen.getByRole('button', { name: 'Loading' })
+    expect(button).toHaveAttribute('aria-busy', 'true')
+    expect(button.querySelector('.animate-spin')).not.toBeNull()
   })
 
   it('renders with start icon', () => {

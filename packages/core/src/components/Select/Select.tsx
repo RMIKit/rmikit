@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import { cn } from '../../utils/cn'
 import {
   selectContainerVariants,
@@ -22,11 +22,17 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       className,
       style,
       disabled,
+      id,
+      'aria-describedby': ariaDescribedBy,
       ...props
     },
     ref
   ) => {
     const displayHelperText = error && errorMessage ? errorMessage : helperText
+    const generatedId = useId()
+    const controlId = id ?? generatedId
+    const helperId = displayHelperText ? `${controlId}-helper` : undefined
+    const describedBy = [ariaDescribedBy, helperId].filter(Boolean).join(' ') || undefined
 
     const getFontSize = () => {
       if (size === 'small') return 'calc(var(--md-sys-typescale-base-font-size) * 0.875)'
@@ -38,6 +44,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       <div className={cn(selectContainerVariants({ fullWidth }))}>
         {label && (
           <label
+            htmlFor={controlId}
             className={cn(labelVariants({ error, size }))}
             style={{
               fontSize:
@@ -57,6 +64,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <div className="relative">
           <select
             ref={ref}
+            id={controlId}
+            aria-invalid={error || undefined}
+            aria-describedby={describedBy}
             disabled={disabled}
             className={cn(selectVariants({ variant, size, error }), className)}
             style={{
@@ -91,6 +101,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 
         {displayHelperText && (
           <span
+            id={helperId}
             className={cn(helperTextVariants({ error }))}
             style={{
               fontSize: 'calc(var(--md-sys-typescale-base-font-size) * 0.75)',

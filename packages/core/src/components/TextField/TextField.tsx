@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import { cn } from '../../utils/cn'
 import {
   textFieldContainerVariants,
@@ -23,11 +23,17 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       className,
       style,
       disabled,
+      id,
+      'aria-describedby': ariaDescribedBy,
       ...props
     },
     ref
   ) => {
     const displayHelperText = error && errorMessage ? errorMessage : helperText
+    const generatedId = useId()
+    const controlId = id ?? generatedId
+    const helperId = displayHelperText ? `${controlId}-helper` : undefined
+    const describedBy = [ariaDescribedBy, helperId].filter(Boolean).join(' ') || undefined
 
     // Get font size based on size (use inline styles for real-time updates)
     const getFontSize = () => {
@@ -40,6 +46,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       <div className={cn(textFieldContainerVariants({ fullWidth }))}>
         {label && (
           <label
+            htmlFor={controlId}
             className={cn(labelVariants({ error, size }))}
             style={{
               fontSize:
@@ -65,6 +72,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 
           <input
             ref={ref}
+            id={controlId}
+            aria-invalid={error || undefined}
+            aria-describedby={describedBy}
             disabled={disabled}
             className={cn(
               textFieldVariants({ variant, size, error }),
@@ -90,6 +100,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 
         {displayHelperText && (
           <span
+            id={helperId}
             className={cn(helperTextVariants({ error }))}
             style={{
               fontSize: 'calc(var(--md-sys-typescale-base-font-size) * 0.75)',

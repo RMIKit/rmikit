@@ -55,6 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || loading}
+        aria-busy={loading || undefined}
         className={cn(buttonVariants({ variant, size, fullWidth }), className)}
         style={{
           borderRadius: 'var(--md-sys-shape-corner-large)',
@@ -73,7 +74,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         }}
         {...props}
       >
-        {loading && <span className="mr-2">⏳</span>}
+        {loading && (
+          <span
+            className="mr-2 inline-block h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+            aria-hidden="true"
+          />
+        )}
         {!loading && startIcon && <span className="mr-2">{startIcon}</span>}
         {children}
         {endIcon && <span className="ml-2">{endIcon}</span>}

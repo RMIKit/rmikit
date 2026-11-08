@@ -26,6 +26,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
         <input
           ref={ref}
           type="checkbox"
+          role="switch"
           className="sr-only"
           checked={isChecked}
           disabled={disabled}

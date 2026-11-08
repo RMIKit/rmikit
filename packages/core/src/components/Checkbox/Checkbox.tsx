@@ -1,24 +1,34 @@
-import { forwardRef, useEffect, useRef } from 'react'
+import { forwardRef, useCallback, useEffect, useRef } from 'react'
 import { cn } from '../../utils/cn'
 import { checkboxContainerVariants, checkboxInputVariants, checkboxLabelVariants } from './Checkbox.styles'
 import type { CheckboxProps } from './Checkbox.types'
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, size = 'medium', error = false, indeterminate = false, className, ...props }, ref) => {
-    const internalRef = useRef<HTMLInputElement>(null)
-    const checkboxRef = (ref as React.RefObject<HTMLInputElement>) || internalRef
+    const inputRef = useRef<HTMLInputElement | null>(null)
+
+    // Keep our own handle on the input while still honouring object and callback refs.
+    const setRefs = useCallback(
+      (node: HTMLInputElement | null) => {
+        inputRef.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
 
     useEffect(() => {
-      if (checkboxRef.current) {
-        checkboxRef.current.indeterminate = indeterminate
+      if (inputRef.current) {
+        inputRef.current.indeterminate = indeterminate
       }
-    }, [indeterminate, checkboxRef])
+    }, [indeterminate])
 
     return (
       <label className={cn(checkboxContainerVariants())}>
         <input
-          ref={checkboxRef}
+          ref={setRefs}
           type="checkbox"
+          aria-invalid={error || undefined}
           className={cn(checkboxInputVariants({ size }), className)}
           {...props}
         />
