@@ -1,8 +1,23 @@
 {
-  "name": "@react-material/core",
-  "version": "0.0.0",
+  "name": "@rmikit/core",
+  "version": "0.1.0",
   "type": "module",
-  "description": "Material Design 3 React component library",
+  "description": "RMIKit — a React UI kit implementing Material Design 3 guidelines, styled with Tailwind CSS v4 and OKLCH design tokens",
+  "license": "MIT",
+  "author": "Nitin Jaiswal",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "react",
+    "ui-kit",
+    "components",
+    "material-design-3",
+    "design-system",
+    "tailwindcss",
+    "oklch",
+    "typescript"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -15,21 +30,25 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles": "./dist/index.css"
+    "./styles.css": "./dist/styles.css",
+    "./styles": "./dist/styles.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
     "dev": "vite build --watch",
     "type-check": "tsc --noEmit",
     "lint": "eslint . --ext ts,tsx",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepack": "node ../../scripts/prepack.mjs dist/index.js dist/index.cjs dist/index.d.ts dist/styles.css"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -40,17 +59,15 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
-    "@react-material/design-tokens": "workspace:*",
-    "@react-material/tsconfig": "workspace:*",
+    "@rmikit/tsconfig": "workspace:*",
+    "@tailwindcss/cli": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
-    "autoprefixer": "^10.7.1",
     "jsdom": "^31.0.1",
-    "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",

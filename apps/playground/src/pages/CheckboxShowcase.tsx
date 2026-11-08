@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Checkbox } from '@react-material/core'
+import { Checkbox } from '@rmikit/core'
 
 export function CheckboxShowcase() {
   const [checked, setChecked] = useState(false)

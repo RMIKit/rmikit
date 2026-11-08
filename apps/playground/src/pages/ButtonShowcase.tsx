@@ -1,4 +1,4 @@
-import { Button } from '@react-material/core'
+import { Button } from '@rmikit/core'
 
 export function ButtonShowcase() {
   return (

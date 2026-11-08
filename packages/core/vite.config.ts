@@ -1,42 +1,40 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
+import { readFileSync } from 'fs'
 import dts from 'vite-plugin-dts'
+
+const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf8'))
+
+// Never bundle runtime or peer dependencies (or their subpaths, e.g. react/jsx-runtime):
+// consumers install them, and their licenses stay with their own packages.
+const externalDeps = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})]
+const isExternal = (id: string) => externalDeps.some((dep) => id === dep || id.startsWith(`${dep}/`))
 
 export default defineConfig({
   plugins: [
     react(),
     dts({
-      insertTypesEntry: true,
       include: ['src/**/*'],
-      exclude: ['**/*.test.tsx', '**/*.stories.tsx']
+      exclude: ['src/test/**', '**/*.test.tsx', '**/*.stories.tsx']
     })
   ],
   build: {
     lib: {
       entry: resolve(import.meta.dirname, 'src/index.ts'),
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`
+      fileName: (format, entryName) => `${entryName}.${format === 'es' ? 'js' : 'cjs'}`
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      external: isExternal,
       output: {
         preserveModules: true,
         preserveModulesRoot: 'src',
-        exports: 'named',
-        globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM'
-        }
+        exports: 'named'
       }
     },
     sourcemap: true,
-    minify: 'esbuild',
+    minify: false,
     target: 'es2020'
-  },
-  css: {
-    modules: {
-      localsConvention: 'camelCase'
-    }
   }
 })

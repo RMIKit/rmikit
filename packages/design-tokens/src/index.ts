@@ -1,5 +1,5 @@
 /**
- * @react-material/design-tokens
+ * @rmikit/design-tokens
  * Material Design 3 design system tokens
  */
 

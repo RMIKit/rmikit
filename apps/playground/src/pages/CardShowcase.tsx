@@ -1,4 +1,4 @@
-import { Card, Button } from '@react-material/core'
+import { Card, Button } from '@rmikit/core'
 
 export function CardShowcase() {
   return (

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FAB } from '@react-material/core'
+import { FAB } from '@rmikit/core'
 
 export function FABShowcase() {
   const [clicks, setClicks] = useState(0)

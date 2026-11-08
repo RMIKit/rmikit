@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Radio } from '@react-material/core'
+import { Radio } from '@rmikit/core'
 
 export function RadioShowcase() {
   const [selectedValue, setSelectedValue] = useState('option1')

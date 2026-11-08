@@ -1,5 +1,5 @@
 {
-  "extends": "@react-material/tsconfig/react-library.json",
+  "extends": "@rmikit/tsconfig/react-library.json",
   "compilerOptions": {
     "outDir": "./dist",
     "noEmit": true

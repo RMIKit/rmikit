@@ -1,5 +1,5 @@
 {
-  "extends": "@react-material/tsconfig/base.json",
+  "extends": "@rmikit/tsconfig/base.json",
   "compilerOptions": {
     "composite": true,
     "module": "ESNext",

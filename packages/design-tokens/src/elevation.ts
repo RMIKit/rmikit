@@ -13,12 +13,12 @@ export const elevation = {
 
 export function generateElevationCSS(): string {
   return `:root {
-  --md-sys-elevation-0: ${elevation[0]};
-  --md-sys-elevation-1: ${elevation[1]};
-  --md-sys-elevation-2: ${elevation[2]};
-  --md-sys-elevation-3: ${elevation[3]};
-  --md-sys-elevation-4: ${elevation[4]};
-  --md-sys-elevation-5: ${elevation[5]};
+  --md-sys-elevation-level0: ${elevation[0]};
+  --md-sys-elevation-level1: ${elevation[1]};
+  --md-sys-elevation-level2: ${elevation[2]};
+  --md-sys-elevation-level3: ${elevation[3]};
+  --md-sys-elevation-level4: ${elevation[4]};
+  --md-sys-elevation-level5: ${elevation[5]};
 }
 `
 }

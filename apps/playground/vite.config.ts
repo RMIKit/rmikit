@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@react-material/core': path.resolve(import.meta.dirname, '../../packages/core/src')
+      '@rmikit/core': path.resolve(import.meta.dirname, '../../packages/core/src')
     }
   },
   server: {

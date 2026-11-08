@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Slider } from '@react-material/core'
+import { Slider } from '@rmikit/core'
 
 export function SliderShowcase() {
   const [value, setValue] = useState(50)

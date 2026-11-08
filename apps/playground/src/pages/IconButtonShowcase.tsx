@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconButton } from '@react-material/core'
+import { IconButton } from '@rmikit/core'
 
 export function IconButtonShowcase() {
   const [favorited, setFavorited] = useState(false)

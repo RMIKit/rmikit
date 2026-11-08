@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Switch } from '@react-material/core'
+import { Switch } from '@rmikit/core'
 
 export function SwitchShowcase() {
   const [checked, setChecked] = useState(false)

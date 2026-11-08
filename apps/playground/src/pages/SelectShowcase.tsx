@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Select } from '@react-material/core'
-import type { SelectOption } from '@react-material/core'
+import { Select } from '@rmikit/core'
+import type { SelectOption } from '@rmikit/core'
 
 const countries: SelectOption[] = [
   { value: 'us', label: 'United States' },

@@ -74,7 +74,7 @@ function App() {
                   color: 'oklch(var(--md-sys-color-on-surface))'
                 }}
               >
-                React Material 3
+                RMIKit
               </h1>
               <p
                 className="text-sm opacity-70"

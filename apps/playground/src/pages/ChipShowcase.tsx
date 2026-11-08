@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Chip } from '@react-material/core'
+import { Chip } from '@rmikit/core'
 
 export function ChipShowcase() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>(['react'])

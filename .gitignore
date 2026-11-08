@@ -45,3 +45,6 @@ docs/
 .claude/
 .github/
 
+
+# Copied from the repo root at pack time
+packages/*/LICENSE

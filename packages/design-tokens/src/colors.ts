@@ -165,54 +165,25 @@ export const darkColorTokens: ColorTokens = {
   inversePrimary: 'oklch(0.515 0.177 286.75)'
 }
 
+/** Strip the oklch() wrapper: CSS vars hold bare "L C H" channels, consumed as oklch(var(--x)). */
+const channels = (value: string): string => value.replace(/^oklch\((.*)\)$/, '$1')
+
+const toKebab = (key: string): string => key.replace(/([A-Z])/g, '-$1').toLowerCase()
+
 /**
- * Generate CSS custom properties for color tokens
+ * Generate CSS custom properties for color tokens.
+ *
+ * Values are emitted as bare OKLCH channels, matching @rmikit/core.
+ * Dark tokens apply when the OS prefers dark (unless data-theme="light" is set on <html>)
+ * or when data-theme="dark" is set.
  */
 export function generateColorCSS(tokens: ColorTokens, isDark = false): string {
-  const selector = isDark ? '[data-theme="dark"]' : ':root'
+  const body = Object.entries(tokens)
+    .map(([key, value]) => `  --md-sys-color-${toKebab(key)}: ${channels(value)};`)
+    .join('\n')
 
-  return `${selector} {
-  --md-sys-color-primary: ${tokens.primary};
-  --md-sys-color-on-primary: ${tokens.onPrimary};
-  --md-sys-color-primary-container: ${tokens.primaryContainer};
-  --md-sys-color-on-primary-container: ${tokens.onPrimaryContainer};
+  if (!isDark) return `:root {\n${body}\n}\n`
 
-  --md-sys-color-secondary: ${tokens.secondary};
-  --md-sys-color-on-secondary: ${tokens.onSecondary};
-  --md-sys-color-secondary-container: ${tokens.secondaryContainer};
-  --md-sys-color-on-secondary-container: ${tokens.onSecondaryContainer};
-
-  --md-sys-color-tertiary: ${tokens.tertiary};
-  --md-sys-color-on-tertiary: ${tokens.onTertiary};
-  --md-sys-color-tertiary-container: ${tokens.tertiaryContainer};
-  --md-sys-color-on-tertiary-container: ${tokens.onTertiaryContainer};
-
-  --md-sys-color-error: ${tokens.error};
-  --md-sys-color-on-error: ${tokens.onError};
-  --md-sys-color-error-container: ${tokens.errorContainer};
-  --md-sys-color-on-error-container: ${tokens.onErrorContainer};
-
-  --md-sys-color-surface: ${tokens.surface};
-  --md-sys-color-on-surface: ${tokens.onSurface};
-  --md-sys-color-surface-variant: ${tokens.surfaceVariant};
-  --md-sys-color-on-surface-variant: ${tokens.onSurfaceVariant};
-  --md-sys-color-surface-container-lowest: ${tokens.surfaceContainerLowest};
-  --md-sys-color-surface-container-low: ${tokens.surfaceContainerLow};
-  --md-sys-color-surface-container: ${tokens.surfaceContainer};
-  --md-sys-color-surface-container-high: ${tokens.surfaceContainerHigh};
-  --md-sys-color-surface-container-highest: ${tokens.surfaceContainerHighest};
-
-  --md-sys-color-background: ${tokens.background};
-  --md-sys-color-on-background: ${tokens.onBackground};
-
-  --md-sys-color-outline: ${tokens.outline};
-  --md-sys-color-outline-variant: ${tokens.outlineVariant};
-
-  --md-sys-color-shadow: ${tokens.shadow};
-  --md-sys-color-scrim: ${tokens.scrim};
-  --md-sys-color-inverse-surface: ${tokens.inverseSurface};
-  --md-sys-color-inverse-on-surface: ${tokens.inverseOnSurface};
-  --md-sys-color-inverse-primary: ${tokens.inversePrimary};
-}
-`
+  const indented = body.replace(/^/gm, '  ')
+  return `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n${indented}\n  }\n}\n:root[data-theme="dark"] {\n${body}\n}\n`
 }

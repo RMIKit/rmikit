@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TextField } from '@react-material/core'
+import { TextField } from '@rmikit/core'
 
 export function TextFieldShowcase() {
   const [value, setValue] = useState('')
