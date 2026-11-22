@@ -11,7 +11,9 @@ First public release.
 - Precompiled `@rmikit/core/styles.css` with default light and dark tokens. Works without Tailwind in the consuming app and includes no CSS reset.
 - `@rmikit/design-tokens`: TypeScript token values plus a generated `tokens.css`.
 - Dark mode via `prefers-color-scheme`, overridable with `data-theme="dark" | "light"`.
-- Playground app with a live theme editor and CSS export.
+- Playground app with component demos, a live theme editor with CSS export, and built-in docs (Getting Started, Components API, Theming).
+- `documentation/getting-started.md` usage guide.
+- Components ship with a `"use client"` directive for React Server Components frameworks.
 
 ### Accessibility
 - TextField, Select and Slider labels are linked to their controls. Helper and error text are linked with `aria-describedby`, and the error state sets `aria-invalid`.

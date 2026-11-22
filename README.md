@@ -34,6 +34,8 @@ export function SignUp() {
 
 `styles.css` is precompiled: it works whether or not your app uses Tailwind, and it does **not** include a CSS reset, so your existing base styles are left alone. React 18 and 19 are supported.
 
+New here? Read **[Getting started](documentation/getting-started.md)**: install, a full form example, theming, dark mode and framework notes.
+
 ## Components
 
 Button · Card · Checkbox · Chip · FAB · IconButton · Radio · Select · Slider · Switch · TextField
@@ -57,7 +59,7 @@ Dark mode follows the OS by default. Set `data-theme="dark"` or `data-theme="lig
 
 ## Playground
 
-The repo includes a playground app with a live theme editor (seed colors, typography, spacing, shape, elevation) that can download your theme as a CSS file.
+The repo includes a playground app with live demos of every component, a theme editor (seed colors, typography, spacing, shape, elevation) that downloads your theme as CSS, and the full documentation built in (Getting Started, Components API, Theming).
 
 ```bash
 pnpm install

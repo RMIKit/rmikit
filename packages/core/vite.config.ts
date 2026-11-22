@@ -28,6 +28,9 @@ export default defineConfig({
     rollupOptions: {
       external: isExternal,
       output: {
+        // Components use hooks; mark every module as a client module for React Server
+        // Components frameworks (Next.js App Router). Ignored elsewhere.
+        banner: "'use client';",
         preserveModules: true,
         preserveModulesRoot: 'src',
         exports: 'named'
