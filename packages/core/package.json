@@ -5,6 +5,15 @@
   "description": "RMIKit — a React UI kit implementing Material Design 3 guidelines, styled with Tailwind CSS v4 and OKLCH design tokens",
   "license": "MIT",
   "author": "Nitin Jaiswal",
+  "homepage": "https://github.com/n10l/rmikit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n10l/rmikit.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/n10l/rmikit/issues"
+  },
   "publishConfig": {
     "access": "public"
   },

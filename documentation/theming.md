@@ -119,17 +119,40 @@ Each role has an `on-` partner for content placed on it.
 
 ## Using with Tailwind in your app
 
-If your app also uses Tailwind v4, you can map the tokens to your own utilities (`bg-primary`, `text-on-surface`, …):
+RMIKit is built with [Tailwind CSS v4](https://tailwindcss.com), and it fits into Tailwind apps without extra configuration:
+
+- **No setup needed.** `@rmikit/core/styles.css` is already compiled, so you don't need `@source` for RMIKit or a Tailwind preset.
+- **No conflicts.** The stylesheet uses Tailwind's own cascade layers (`theme`, `base`, `components`, `utilities`) and adds no preflight. Your Tailwind setup, including its preflight, stays in charge of base styles.
+- **Shared tokens.** You can map RMIKit's tokens into your Tailwind theme, so your own markup uses the same live colors as the components and follows theme changes and dark mode:
 
 ```css
+/* app.css */
 @import 'tailwindcss';
 @import '@rmikit/core/styles.css';
 
 @theme inline {
   --color-primary: oklch(var(--md-sys-color-primary));
   --color-on-primary: oklch(var(--md-sys-color-on-primary));
+  --color-primary-container: oklch(var(--md-sys-color-primary-container));
+  --color-on-primary-container: oklch(var(--md-sys-color-on-primary-container));
+  --color-secondary-container: oklch(var(--md-sys-color-secondary-container));
+  --color-on-secondary-container: oklch(var(--md-sys-color-on-secondary-container));
   --color-surface: oklch(var(--md-sys-color-surface));
   --color-on-surface: oklch(var(--md-sys-color-on-surface));
-  /* …add the roles you need */
+  --color-surface-container: oklch(var(--md-sys-color-surface-container));
+  --color-on-surface-variant: oklch(var(--md-sys-color-on-surface-variant));
+  --color-outline: oklch(var(--md-sys-color-outline));
+  --color-outline-variant: oklch(var(--md-sys-color-outline-variant));
+  --color-error: oklch(var(--md-sys-color-error));
+  /* …add any other role from the color table above */
 }
 ```
+
+```tsx
+<section className="bg-surface-container text-on-surface rounded-xl p-6 border border-outline-variant">
+  <h2 className="text-primary font-semibold">Profile</h2>
+  <TextField label="Name" />
+</section>
+```
+
+Opacity modifiers work too (`bg-primary/10`). The playground (`apps/playground/src/index.css`) uses exactly this setup.

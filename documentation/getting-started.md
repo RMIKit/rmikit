@@ -1,6 +1,6 @@
 # Getting started
 
-RMIKit is a set of React components that follow the Material Design 3 guidelines. You install one package, import one stylesheet, and use the components like regular HTML elements.
+RMIKit is a set of React components that follow the Material Design 3 guidelines, styled with [Tailwind CSS v4](https://tailwindcss.com). You install one package, import one stylesheet, and use the components like regular HTML elements.
 
 ## 1. Install
 
@@ -113,7 +113,7 @@ document.documentElement.dataset.theme = 'dark'   // or 'light'
 
 - **Next.js (App Router):** import the stylesheet in `app/layout.tsx`. The components are marked `'use client'`, so you can use them directly in Server Component pages.
 - **Vite / CRA / Remix:** import the stylesheet in your entry file.
-- **Tailwind users:** keep using Tailwind for layout (`flex`, `gap-4`, …). RMIKit's stylesheet doesn't conflict with it. See [Theming → Using with Tailwind](theming.md#using-with-tailwind-in-your-app) to reuse the color tokens in your own utilities.
+- **Tailwind CSS v4 apps:** RMIKit is built with Tailwind, so the two fit together. Import `tailwindcss` first, then `@rmikit/core/styles.css`, and keep using Tailwind for layout. See [Theming → Using with Tailwind](theming.md#using-with-tailwind-in-your-app) to use RMIKit colors in your own utilities (`bg-primary`, `text-on-surface`).
 
 ## Next steps
 
