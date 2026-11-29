@@ -48,3 +48,6 @@ docs/
 
 # Copied from the repo root at pack time
 packages/*/LICENSE
+
+# Large video files: upload to GitHub (README editor / Releases) instead of committing
+*.mp4
