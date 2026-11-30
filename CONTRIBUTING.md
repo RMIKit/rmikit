@@ -29,6 +29,7 @@ documentation/           User-facing docs
 pnpm build && pnpm test && pnpm lint && pnpm type-check
 ```
 
+- CI (GitHub Actions) runs the same build, lint, type-check and test steps on every push to `main` and on every pull request.
 - Add or update tests for behaviour changes (`packages/core/src/**/*.test.tsx`, Vitest + Testing Library).
 - New components should forward refs, accept `className`/`style`, pass other props to the native element, and read colors via `oklch(var(--md-sys-color-…))`.
 - Keep components accessible: native elements where possible, labels linked to controls, keyboard support for anything clickable.

@@ -10,8 +10,9 @@
   Styled with <a href="https://tailwindcss.com">Tailwind CSS v4</a>. Retheme everything at runtime with OKLCH design tokens.
 </p>
 
-<!-- Row 1 (live stats) lights up once the repo is public and @rmikit/core is published to npm. -->
+<!-- Row 1 (live stats) lights up once the repo is public, CI has run, and @rmikit/core is published to npm. -->
 <p align="center">
+  <a href="https://github.com/n10l/rmikit/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/n10l/rmikit/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=1b1830"></a>
   <a href="https://www.npmjs.com/package/@rmikit/core"><img alt="npm version" src="https://img.shields.io/npm/v/@rmikit/core?style=for-the-badge&logo=npm&logoColor=white&label=npm&labelColor=1b1830&color=cb3837"></a>
   <a href="https://www.npmjs.com/package/@rmikit/core"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@rmikit/core?style=for-the-badge&logo=npm&logoColor=white&label=downloads&labelColor=1b1830&color=7c5cff"></a>
   <a href="https://bundlephobia.com/package/@rmikit/core"><img alt="Bundle size" src="https://img.shields.io/bundlephobia/minzip/@rmikit/core?style=for-the-badge&label=min%2Bgzip&labelColor=1b1830&color=00b894"></a>
