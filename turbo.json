@@ -5,7 +5,7 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**", "build/**"],
-      "env": ["NODE_ENV"]
+      "env": ["NODE_ENV", "PLAYGROUND_BASE"]
     },
     "dev": {
       "cache": false,
