@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RMIKit logo">
+  <title>RMIKit</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2150"/>
+      <stop offset="1" stop-color="#120e24"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7b3ff"/>
+      <stop offset="1" stop-color="#8f6bff"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc6b5"/>
+      <stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+    <linearGradient id="foot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ff0cf"/>
+      <stop offset="1" stop-color="#22c39a"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dcd2ff"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#tile)"/>
+  <rect x="3" y="3" width="506" height="506" rx="125" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="6"/>
+  <!-- R: stem (two tiles), bowl (half-disc), leg (diagonal) -->
+  <rect x="100" y="100" width="144" height="144" rx="40" fill="url(#stem)"/>
+  <path d="M268 100 h22 a72 72 0 0 1 0 144 h-22 z" fill="url(#bowl)"/>
+  <rect x="100" y="268" width="144" height="144" rx="40" fill="url(#foot)"/>
+  <path d="M276 268 h52 a22 22 0 0 1 19 11 l65 113 a13 13 0 0 1 -11 20 h-52 a22 22 0 0 1 -19 -11 l-65 -113 a13 13 0 0 1 11 -20 z" fill="url(#leg)"/>
+  <rect width="512" height="512" rx="128" fill="url(#shine)"/>
+</svg>

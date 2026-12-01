@@ -12,12 +12,12 @@
 
 <!-- Row 1 (live stats) lights up once the repo is public, CI has run, and @rmikit/core is published to npm. -->
 <p align="center">
-  <a href="https://github.com/n10l/rmikit/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/n10l/rmikit/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=1b1830"></a>
+  <a href="https://github.com/RMIKit/rmikit/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/RMIKit/rmikit/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=1b1830"></a>
   <a href="https://www.npmjs.com/package/@rmikit/core"><img alt="npm version" src="https://img.shields.io/npm/v/@rmikit/core?style=for-the-badge&logo=npm&logoColor=white&label=npm&labelColor=1b1830&color=cb3837"></a>
   <a href="https://www.npmjs.com/package/@rmikit/core"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@rmikit/core?style=for-the-badge&logo=npm&logoColor=white&label=downloads&labelColor=1b1830&color=7c5cff"></a>
   <a href="https://bundlephobia.com/package/@rmikit/core"><img alt="Bundle size" src="https://img.shields.io/bundlephobia/minzip/@rmikit/core?style=for-the-badge&label=min%2Bgzip&labelColor=1b1830&color=00b894"></a>
-  <a href="https://github.com/n10l/rmikit/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/n10l/rmikit?style=for-the-badge&logo=github&logoColor=white&labelColor=1b1830&color=f5c518"></a>
-  <a href="https://github.com/n10l/rmikit/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/n10l/rmikit?style=for-the-badge&logo=git&logoColor=white&labelColor=1b1830&color=ff7a59"></a>
+  <a href="https://github.com/RMIKit/rmikit/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/RMIKit/rmikit?style=for-the-badge&logo=github&logoColor=white&labelColor=1b1830&color=f5c518"></a>
+  <a href="https://github.com/RMIKit/rmikit/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/RMIKit/rmikit?style=for-the-badge&logo=git&logoColor=white&labelColor=1b1830&color=ff7a59"></a>
 </p>
 <p align="center">
   <img alt="React 18 and 19" src="https://img.shields.io/badge/React-18%20%7C%2019-149eca?style=flat-square&logo=react&logoColor=61dafb&labelColor=1b1830">
@@ -137,7 +137,7 @@ Or skip the typing: open the playground, click **🎨 Customize**, pick seed col
 The repo includes a playground with live demos of every component, the theme editor, and the full docs built in.
 
 ```bash
-git clone https://github.com/n10l/rmikit.git
+git clone https://github.com/RMIKit/rmikit.git
 cd rmikit
 pnpm install
 pnpm dev        # http://localhost:9500
@@ -158,7 +158,7 @@ pnpm dev        # http://localhost:9500
 - [ ] Hosted docs and playground site
 - [ ] Visual regression tests
 
-Have an idea? [Open an issue](https://github.com/n10l/rmikit/issues). PRs are welcome.
+Have an idea? [Open an issue](https://github.com/RMIKit/rmikit/issues). PRs are welcome.
 
 ## 🤝 Contributing
 

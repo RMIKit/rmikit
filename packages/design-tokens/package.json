@@ -5,14 +5,14 @@
   "description": "Design tokens for RMIKit (colors, typography, elevation, motion, shape, state) based on Material Design 3 guidelines, as TypeScript values and CSS custom properties",
   "license": "MIT",
   "author": "Nitin Jaiswal",
-  "homepage": "https://github.com/n10l/rmikit#readme",
+  "homepage": "https://github.com/RMIKit/rmikit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/n10l/rmikit.git",
+    "url": "git+https://github.com/RMIKit/rmikit.git",
     "directory": "packages/design-tokens"
   },
   "bugs": {
-    "url": "https://github.com/n10l/rmikit/issues"
+    "url": "https://github.com/RMIKit/rmikit/issues"
   },
   "publishConfig": {
     "access": "public"

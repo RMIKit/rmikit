@@ -24,7 +24,7 @@ export function Example() {
 - **Styles:** `@rmikit/core/styles.css` is precompiled and needs no Tailwind setup in your app. It includes no CSS reset.
 - **Peer dependencies:** `react` and `react-dom` 18 or 19
 
-Documentation: [components](https://github.com/n10l/rmikit/blob/main/documentation/components.md) · [theming](https://github.com/n10l/rmikit/blob/main/documentation/theming.md)
+Documentation: [components](https://github.com/RMIKit/rmikit/blob/main/documentation/components.md) · [theming](https://github.com/RMIKit/rmikit/blob/main/documentation/theming.md)
 
 Not affiliated with Google LLC. "Material Design" describes the guidelines this library follows.
 
