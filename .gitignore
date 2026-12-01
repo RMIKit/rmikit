@@ -50,3 +50,4 @@ packages/*/LICENSE
 
 # Large video files: upload to GitHub (README editor / Releases) instead of committing
 *.mp4
+!apps/playground/public/media/*.mp4

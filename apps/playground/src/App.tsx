@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BookOpen } from 'lucide-react'
 import { ThemeCustomizer } from './components/ThemeCustomizer'
 import { ComponentNavigation } from './components/ComponentNavigation'
+import { FooterLinks, HeaderLinks, Logo, TrailerHero } from './components/ProjectLinks'
 import { ButtonShowcase } from './pages/ButtonShowcase'
 import { TextFieldShowcase } from './pages/TextFieldShowcase'
 import { SelectShowcase } from './pages/SelectShowcase'
@@ -58,7 +59,12 @@ function App() {
 
   const renderComponent = () => {
     if (isDocId(selectedComponent)) {
-      return <DocsPage doc={selectedComponent} anchor={anchor} onNavigate={navigate} />
+      return (
+        <>
+          {selectedComponent === 'docs-start' && <TrailerHero />}
+          <DocsPage doc={selectedComponent} anchor={anchor} onNavigate={navigate} />
+        </>
+      )
     }
     switch (selectedComponent) {
       case 'button':
@@ -106,7 +112,9 @@ function App() {
           }}
         >
           <div className="flex items-center justify-between">
-            <div>
+            <div className="flex items-center gap-3">
+              <Logo />
+              <div>
               <h1
                 className="text-2xl font-bold"
                 style={{
@@ -122,9 +130,11 @@ function App() {
               >
                 Component Library
               </p>
+              </div>
             </div>
 
             <div className="flex items-center gap-3">
+              <HeaderLinks />
               <button
                 onClick={() => setDarkMode(!isDarkMode)}
                 className="flex items-center gap-2 px-4 py-2 rounded-full font-medium cursor-pointer transition-all"
@@ -181,6 +191,9 @@ function App() {
               RMIKit · MIT License · Built with React 19, TypeScript and Tailwind CSS v4
             </p>
             <p className="text-sm mt-1">Implements Material Design 3 guidelines · Not affiliated with Google</p>
+          </div>
+          <div>
+            <FooterLinks />
           </div>
         </footer>
       </div>
