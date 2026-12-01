@@ -34,7 +34,7 @@
   <a href="documentation/getting-started.md"><b>Getting started</b></a> ·
   <a href="documentation/components.md"><b>Components</b></a> ·
   <a href="documentation/theming.md"><b>Theming</b></a> ·
-  <a href="https://rmikit.github.io/rmikit/"><b>Live playground</b></a>
+  <a href="https://rmikit.github.io/"><b>Live playground</b></a>
 </p>
 
 <!-- TRAILER: after creating the GitHub repo, drag media/rmikit-trailer.mp4 into this README in the
@@ -134,7 +134,7 @@ Or skip the typing: open the playground, click **🎨 Customize**, pick seed col
 
 ## 🛝 Playground
 
-**Try it online: [rmikit.github.io/rmikit](https://rmikit.github.io/rmikit/)**. The playground has live demos of every component, the theme editor, and the full docs built in. To run it locally:
+**Try it online: [rmikit.github.io](https://rmikit.github.io/)**. The playground has live demos of every component, the theme editor, and the full docs built in. To run it locally:
 
 ```bash
 git clone https://github.com/RMIKit/rmikit.git
