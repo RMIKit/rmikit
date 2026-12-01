@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { marked } from 'marked'
+import { codeToHtml } from 'shiki'
 import { docs, docIdByFile, slugify, type DocId } from './docs'
 
 interface DocsPageProps {
@@ -26,6 +27,32 @@ export function DocsPage({ doc, anchor, onNavigate }: DocsPageProps) {
     if (target) target.scrollIntoView({ block: 'start' })
     else window.scrollTo({ top: 0 })
   }, [html, anchor])
+
+  // Syntax-highlight fenced code blocks with Shiki. Both light and dark token colors are
+  // emitted as CSS variables; index.css picks one based on <html data-theme>.
+  useEffect(() => {
+    const root = containerRef.current
+    if (!root) return
+    let cancelled = false
+    const blocks = [...root.querySelectorAll<HTMLElement>('pre > code')]
+    for (const code of blocks) {
+      const lang = code.className.match(/language-([\w-]+)/)?.[1] ?? 'text'
+      codeToHtml(code.textContent ?? '', {
+        lang,
+        themes: { light: 'github-light', dark: 'github-dark' },
+        defaultColor: false
+      })
+        .then((highlighted) => {
+          if (!cancelled && code.parentElement?.isConnected) code.parentElement.outerHTML = highlighted
+        })
+        .catch(() => {
+          /* unknown language: keep the plain block */
+        })
+    }
+    return () => {
+      cancelled = true
+    }
+  }, [html])
 
   // Links between docs (e.g. "theming.md#dark-mode") navigate inside the playground.
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {

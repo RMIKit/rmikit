@@ -212,3 +212,8 @@ input[type="range"]:disabled::-moz-range-thumb {
   border-bottom: 1px solid oklch(var(--md-sys-color-outline-variant));
 }
 .docs th { font-weight: 600; background: oklch(var(--md-sys-color-surface-container)); }
+
+/* Shiki syntax highlighting (pages/DocsPage.tsx): token colors follow the playground theme */
+.docs pre.shiki { background: oklch(var(--md-sys-color-surface-container-highest)); }
+.docs .shiki span { color: var(--shiki-light); }
+:root[data-theme='dark'] .docs .shiki span { color: var(--shiki-dark); }
