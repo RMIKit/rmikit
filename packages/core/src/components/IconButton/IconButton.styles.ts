@@ -8,24 +8,26 @@ export const iconButtonStyles = cva(
     'focus:outline-none focus:ring-2 focus:ring-offset-2',
     'disabled:opacity-38 disabled:cursor-not-allowed',
     'cursor-pointer',
+    // RMIKit ships no CSS reset, so neutralise browser <button> defaults here
+    'p-0',
   ],
   {
     variants: {
       variant: {
         filled: [
-          'bg-primary text-on-primary',
+          'border-0 bg-primary text-on-primary',
           'hover:bg-primary/90 hover:shadow-md',
           'active:bg-primary/80',
           'focus:ring-primary',
         ],
         outlined: [
-          'border border-outline text-on-surface-variant',
+          'bg-transparent border border-solid border-outline text-on-surface-variant',
           'hover:bg-on-surface/8',
           'active:bg-on-surface/12',
           'focus:ring-primary',
         ],
         text: [
-          'text-on-surface-variant',
+          'bg-transparent border-0 text-on-surface-variant',
           'hover:bg-on-surface/8',
           'active:bg-on-surface/12',
           'focus:ring-primary',

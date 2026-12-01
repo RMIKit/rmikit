@@ -19,26 +19,26 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         filled:
-          'bg-[oklch(var(--md-sys-color-primary))] text-[oklch(var(--md-sys-color-on-primary))]',
+          'bg-[oklch(var(--md-sys-color-primary))] border-0 text-[oklch(var(--md-sys-color-on-primary))]',
         'filled-secondary':
-          'bg-[oklch(var(--md-sys-color-secondary))] text-[oklch(var(--md-sys-color-on-secondary))]',
+          'border-0 bg-[oklch(var(--md-sys-color-secondary))] text-[oklch(var(--md-sys-color-on-secondary))]',
         'filled-tertiary':
-          'bg-[oklch(var(--md-sys-color-tertiary))] text-[oklch(var(--md-sys-color-on-tertiary))]',
+          'border-0 bg-[oklch(var(--md-sys-color-tertiary))] text-[oklch(var(--md-sys-color-on-tertiary))]',
         outlined:
-          'border-2 border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-primary))]',
+          'bg-transparent border-2 border-solid border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-primary))]',
         'outlined-secondary':
-          'border-2 border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-secondary))]',
+          'bg-transparent border-2 border-solid border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-secondary))]',
         'outlined-tertiary':
-          'border-2 border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-tertiary))]',
-        text: 'text-[oklch(var(--md-sys-color-primary))]',
-        'text-secondary': 'text-[oklch(var(--md-sys-color-secondary))]',
-        'text-tertiary': 'text-[oklch(var(--md-sys-color-tertiary))]',
+          'bg-transparent border-2 border-solid border-[oklch(var(--md-sys-color-outline))] text-[oklch(var(--md-sys-color-tertiary))]',
+        text: 'bg-transparent border-0 text-[oklch(var(--md-sys-color-primary))]',
+        'text-secondary': 'bg-transparent border-0 text-[oklch(var(--md-sys-color-secondary))]',
+        'text-tertiary': 'bg-transparent border-0 text-[oklch(var(--md-sys-color-tertiary))]',
         elevated:
-          'bg-[oklch(var(--md-sys-color-primary-container))] text-[oklch(var(--md-sys-color-primary))]',
+          'border-0 bg-[oklch(var(--md-sys-color-primary-container))] text-[oklch(var(--md-sys-color-primary))]',
         tonal:
-          'bg-[oklch(var(--md-sys-color-secondary-container))] text-[oklch(var(--md-sys-color-on-secondary-container))]',
+          'border-0 bg-[oklch(var(--md-sys-color-secondary-container))] text-[oklch(var(--md-sys-color-on-secondary-container))]',
         'tonal-tertiary':
-          'bg-[oklch(var(--md-sys-color-tertiary-container))] text-[oklch(var(--md-sys-color-on-tertiary-container))]'
+          'border-0 bg-[oklch(var(--md-sys-color-tertiary-container))] text-[oklch(var(--md-sys-color-on-tertiary-container))]'
       },
       size: {
         small: 'text-sm',

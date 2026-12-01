@@ -25,3 +25,5 @@ First public release.
 - Checkbox `indeterminate` now works with callback refs.
 - Switch forwards `className`.
 - Runtime dependencies (`clsx`, `class-variance-authority`) are no longer bundled into the build.
+- Components render correctly in apps without a CSS reset: Button, IconButton and FAB no longer pick up the browser's default button background, border, padding or font, and the Chip delete button is unstyled by default.
+- Checkbox and Radio use the theme's primary color (`accent-color`) instead of the browser default.

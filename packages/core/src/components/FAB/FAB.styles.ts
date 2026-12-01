@@ -10,6 +10,9 @@ export const fabStyles = cva(
     'disabled:opacity-38 disabled:cursor-not-allowed',
     'shadow-md hover:shadow-lg active:shadow-sm',
     'cursor-pointer',
+    // RMIKit ships no CSS reset, so neutralise browser <button> defaults here
+    'border-0 p-0',
+    '[font-family:var(--md-sys-typescale-font-family-base)]',
   ],
   {
     variants: {

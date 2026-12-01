@@ -72,7 +72,7 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
             type="button"
             onClick={handleDelete}
             disabled={disabled}
-            className="flex items-center justify-center w-4 h-4 rounded-full hover:opacity-70 transition-opacity"
+            className="flex items-center justify-center w-4 h-4 p-0 border-0 bg-transparent text-current cursor-pointer rounded-full hover:opacity-70 transition-opacity"
             aria-label={`Remove ${label}`}
           >
             <span aria-hidden="true">✕</span>

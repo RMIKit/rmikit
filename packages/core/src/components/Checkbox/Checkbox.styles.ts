@@ -6,7 +6,8 @@ export const checkboxInputVariants = cva(
   [
     'cursor-pointer',
     'transition-all duration-200',
-    'rounded-sm'
+    'rounded-sm',
+    'accent-[oklch(var(--md-sys-color-primary))]'
   ],
   {
     variants: {

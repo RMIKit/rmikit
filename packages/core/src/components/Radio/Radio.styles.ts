@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const radioContainerVariants = cva(['inline-flex', 'items-center', 'gap-2'])
 
 export const radioInputVariants = cva(
-  ['cursor-pointer', 'transition-all duration-200'],
+  ['cursor-pointer', 'transition-all duration-200', 'accent-[oklch(var(--md-sys-color-primary))]'],
   {
     variants: {
       size: {
